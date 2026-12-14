@@ -24,7 +24,7 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
 .header-inner {
-  max-width: 1080px;
+  max-width: 1280px;
   margin: auto;
   padding: 1rem 1.5rem;
   display: flex;
@@ -36,13 +36,14 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 nav a { color: var(--ink); text-decoration: none; }
 nav a:hover { color: var(--accent); text-decoration: underline; }
+nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 
 .page-layout {
-  max-width: 1080px;
+  max-width: 1280px;
   margin: 2.5rem auto 0;
   padding: 0 1.5rem;
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 270px minmax(0, 1fr);
   align-items: start;
   gap: 2rem;
 }
@@ -65,15 +66,31 @@ main { min-width: 0; }
 .publication p { color: var(--muted); }
 .publication a { display: inline-block; margin-top: .75rem; font-weight: 600; }
 .empty-state { color: var(--muted); }
-.site-footer { max-width: 1080px; margin: 2.5rem auto; padding: 0 1.5rem; color: var(--muted); font-size: .9rem; }
+.wide-main { max-width: 1280px; margin: 2.5rem auto 0; padding: 0 1.5rem; }
+.page-heading { margin-bottom: 1.5rem; }
+.page-heading h1 { margin: 0; font-size: 2rem; line-height: 1.25; }
+.page-heading p { margin: .4rem 0 0; color: var(--muted); }
+.cv-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.cv-entry:last-child { border-bottom: 0; padding-bottom: 0; }
+.cv-entry h3 { margin: 0 0 .25rem; }
+.cv-entry p { margin: .35rem 0 0; }
+.cv-entry .cv-date { margin: 0; color: var(--muted); white-space: nowrap; text-align: right; }
+.status { color: var(--muted); font-size: .85rem; font-weight: 400; }
+.compact-list { margin: .5rem 0 0; padding-left: 1.4rem; columns: 2; column-gap: 2.5rem; }
+.compact-list li { break-inside: avoid; padding: .15rem 0; }
+.site-footer { max-width: 1280px; margin: 2.5rem auto; padding: 0 1.5rem; color: var(--muted); font-size: .9rem; }
 
 @media (max-width: 760px) {
   .header-inner { align-items: flex-start; flex-direction: column; }
   .page-layout { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+  .wide-main { margin-top: 1.25rem; }
   .profile { display: grid; grid-template-columns: 88px 1fr; column-gap: 1rem; }
   .portrait { width: 88px; height: 88px; grid-row: span 3; }
   .profile h1 { margin: 0; }
   .profile p { margin: .1rem 0; }
   .contact-links { grid-column: 1 / -1; }
   .content-section { padding: 1.5rem; }
+  .cv-entry { grid-template-columns: 1fr; gap: .4rem; }
+  .cv-entry .cv-date { text-align: left; }
+  .compact-list { columns: 1; }
 }
