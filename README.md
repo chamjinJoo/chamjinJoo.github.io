@@ -1,30 +1,27 @@
 # 개인 홈페이지 관리 방법
 
-홈페이지의 About, Publications, Blog Posts, CV는 모두 `index.html` 한 페이지에 있습니다. 상단 메뉴는 해당 섹션으로 스크롤하며, 읽고 있는 섹션을 자동으로 강조합니다. Jekyll, Ruby, npm, 빌드 과정은 필요하지 않습니다.
+홈페이지의 About, Publications, Blog Posts, CV 목록은 모두 `index.html` 한 페이지에 있습니다. 블로그 카드를 누르면 이 사이트의 개별 글 주소로 이동해 공개된 Notion 글을 보여줍니다. 상단 메뉴는 읽고 있는 섹션을 자동으로 강조합니다. Jekyll, Ruby, npm, 빌드 과정은 필요하지 않습니다.
 
 ## 자주 편집할 파일
 
 | 파일 | 수정할 내용 |
 | --- | --- |
-| `index.html` | 소개, 연락처, 논문, 블로그 글, CV |
+| `index.html` | 소개, 연락처, 논문, 블로그 카드, CV |
 | `style.css` | 색상, 글꼴, 간격, 화면 배치 |
 | `images/profile.png` | 프로필 사진 (같은 이름의 파일로 교체) |
+| `images/blog-rkhs.svg` | 첫 블로그 카드의 썸네일 |
 
 `about/`, `publications/`, `blog/`, `cv/` 안의 짧은 HTML 파일은 이전 주소로 접속한 사람을 이 페이지의 해당 섹션으로 보내는 용도입니다. 평소에는 수정하지 않아도 됩니다.
 
 호주 국기 그림(`images/flag-australia.svg`)은 [Twemoji](https://github.com/jdecked/twemoji)의 [CC BY 4.0](https://github.com/jdecked/twemoji/blob/main/LICENSE-GRAPHICS) 이모지입니다.
 
-## 블로그 글 추가하기
+## Notion 블로그 글 추가하기
 
-`index.html`에서 `<section id="blog">`를 찾습니다. `No posts yet.` 문장을 지우고 다음 예시를 `</section>` 앞에 넣으세요. 다음 글을 쓸 때는 `<article>` 블록을 복사해 하나 더 추가합니다.
+1. Notion 글의 `Share → Publish`에서 웹에 게시한 뒤 `Embed this page → Copy this code`를 누릅니다. 공개된 Notion 글의 본문 수정은 사이트에 자동 반영됩니다.
+2. `blog/reproducing-kernel-hilbert-space/index.html`을 새 글 주소 폴더에 복사합니다. 제목과 `<iframe>`의 `src`를 새 글의 임베드 코드에 맞게 수정합니다.
+3. `index.html`의 `<section id="blog">`에서 기존 `<article class="blog-card">`를 복사해 제목, 링크, 썸네일 경로를 바꿉니다. 썸네일은 `images/` 폴더에 저장합니다.
 
-```html
-<article class="blog-post">
-  <h3>글 제목</h3>
-  <time datetime="2026-12-14">Dec. 14, 2026</time>
-  <p>첫 문단을 여기에 작성합니다.</p>
-</article>
-```
+카드의 제목과 썸네일은 `index.html`에서 직접 수정합니다. Notion의 제목이나 커버를 바꿨다면 카드도 함께 고쳐 주세요. Notion에서 웹에 게시할 때 하위 페이지도 공개될 수 있으므로 게시 설정을 확인하세요.
 
 논문은 `index.html`의 Publications 섹션에서 한 번만 수정하면 됩니다.
 
