@@ -64,6 +64,7 @@ main { min-width: 0; }
 .content-section p { margin: .5rem 0 0; }
 .publication h3 { margin-top: .3rem; font-size: 1.12rem; line-height: 1.45; }
 .publication p { color: var(--muted); }
+.venue-neurips { color: #68448b; }
 .publication a { display: inline-block; margin-top: .75rem; font-weight: 600; }
 .empty-state { color: var(--muted); }
 .blog-list-item + .blog-list-item { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1.25rem; }
