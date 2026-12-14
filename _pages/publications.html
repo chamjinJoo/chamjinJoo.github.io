@@ -5,32 +5,12 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
-{% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+{% assign papers = site.publications | sort: "date" | reverse %}
+{% for paper in papers %}
+<article class="archive__item">
+  <h2 class="archive__item-title"><a href="{{ paper.url | relative_url }}">{{ paper.title }}</a></h2>
+  {% if paper.authors %}<p class="archive__item-excerpt">{{ paper.authors }}</p>{% endif %}
+  {% if paper.venue %}<p><em>{{ paper.venue }}</em></p>{% endif %}
+  {% if paper.paperurl %}<p><a href="{{ paper.paperurl }}">Paper</a></p>{% endif %}
+</article>
+{% endfor %}
