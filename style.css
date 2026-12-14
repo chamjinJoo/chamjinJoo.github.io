@@ -54,15 +54,20 @@ nav a[aria-current="location"], nav a[aria-current="page"] { color: #173a66; bac
 .portrait { display: block; width: 100%; height: auto; border-radius: 8px; }
 .profile h1 { font-size: 1.5rem; line-height: 1.25; margin: 1.25rem 0 .2rem; }
 .profile p { color: var(--muted); font-size: .95rem; margin: .65rem 0; }
+.profile .profile-current { margin: .4rem 0 .3rem; line-height: 1.45; }
 .profile-social { display: flex; align-items: center; gap: .25rem; margin-top: .3rem; }
 .profile-social a { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 6px; text-decoration: none; }
 .profile-social img { display: block; width: 1.55rem; height: 1.55rem; object-fit: contain; }
 .profile-social a:hover { background: #e7eef8; }
-.profile-education { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 0; padding: 1.2rem 0 0; border-top: 1px solid var(--line); list-style: none; font-size: .9rem; line-height: 1.45; }
+.education-title { padding-top: 1rem; border-top: 1px solid var(--line); }
+.profile-education { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: .5rem 0 0; padding: 0; list-style: none; font-size: .9rem; line-height: 1.45; }
 .profile-education strong, .profile-education span, .profile-education small { display: block; }
 .profile-education span { color: var(--muted); }
 .profile-education small { margin-top: .1rem; color: var(--muted); font-size: .82rem; }
-.profile .profile-location { margin-top: 1rem; }
+.contact-title { margin-bottom: .2rem; }
+.contact-link { display: inline-flex; align-items: center; gap: .55rem; padding: .25rem 0; text-decoration: none; }
+.contact-link:hover { text-decoration: underline; }
+.contact-link img { display: block; width: 1.3rem; height: 1.3rem; }
 
 main { min-width: 0; }
 .content-section { padding: 1.75rem 2rem; scroll-margin-top: var(--header-offset, 7rem); }
@@ -106,7 +111,6 @@ main { min-width: 0; }
   .portrait { width: 110px; grid-row: span 3; }
   .profile h1 { margin: 0; }
   .profile-social { align-self: start; }
-  .profile-location { grid-column: 1 / -1; }
   .profile-education { grid-template-columns: 1fr; gap: .85rem; }
   .about-copy { margin-top: 1.5rem; }
   .about-section { padding: 0; }
