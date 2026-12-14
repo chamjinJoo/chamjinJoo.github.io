@@ -10,12 +10,16 @@
 | `style.css` | 색상, 글꼴, 간격, 화면 배치 |
 | `images/profile.png` | 프로필 사진 (같은 이름의 파일로 교체) |
 | `images/blog-rkhs.png` | 첫 Notion 글에서 가져온 블로그 카드 썸네일 |
+| `images/rethinking-credit-assignment-figure-1.png` | Publications의 첫 논문 썸네일 (Figure 1) |
 
 `about/`, `publications/`, `blog/`, `cv/` 안의 짧은 HTML 파일은 이전 주소로 접속한 사람을 이 페이지의 해당 섹션으로 보내는 용도입니다. 평소에는 수정하지 않아도 됩니다.
 
 호주 국기 그림(`images/flag-australia.svg`)은 [Twemoji](https://github.com/jdecked/twemoji)의 [CC BY 4.0](https://github.com/jdecked/twemoji/blob/main/LICENSE-GRAPHICS) 이모지입니다.
 
 프로필의 이메일·GitHub·LinkedIn 아이콘은 [Font Awesome Free](https://github.com/FortAwesome/Font-Awesome)의 [CC BY 4.0](https://github.com/FortAwesome/Font-Awesome/blob/6.x/LICENSE.txt) SVG입니다. Google Scholar 아이콘은 [Academicons](https://github.com/jpswalsh/academicons)의 [SIL OFL 1.1](https://github.com/jpswalsh/academicons#license) SVG입니다.
+
+논문 썸네일은 `images/rethinking-credit-assignment-figure-1.png`를 교체하면 바꿀 수 있습니다.
+논문을 추가할 때는 `index.html`의 `<article class="publication">` 전체를 복사하고, 새 대표 그림을 `images/`에 저장한 뒤 `<img src>`와 제목 링크를 바꾸면 됩니다.
 
 ## Notion 블로그 글 추가하기
 
