@@ -63,10 +63,11 @@ main { min-width: 0; }
 .content-section h3 { margin: 1.5rem 0 .35rem; font-size: 1.05rem; }
 .content-section p { margin: .5rem 0 0; }
 .publication h3 { margin-top: .3rem; font-size: 1.12rem; line-height: 1.45; }
+.publication h3 a { text-decoration: none; }
+.publication h3 a:hover { text-decoration: underline; }
 .publication p { color: var(--muted); }
 .venue-neurips { color: #68448b; }
 .flag-emoji { width: 1.3em; height: 1.3em; vertical-align: -.25em; }
-.publication a { display: inline-block; margin-top: .75rem; font-weight: 600; }
 .empty-state { color: var(--muted); }
 .blog-post + .blog-post { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1.25rem; }
 .blog-post h3 { margin-top: .75rem; }
