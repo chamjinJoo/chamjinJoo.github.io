@@ -9,7 +9,7 @@
 | `index.html` | 소개, 연락처, 논문, 블로그 카드, CV |
 | `style.css` | 색상, 글꼴, 간격, 화면 배치 |
 | `images/profile.png` | 프로필 사진 (같은 이름의 파일로 교체) |
-| `images/blog-rkhs.svg` | 첫 블로그 카드의 썸네일 |
+| `images/blog-rkhs.png` | 첫 Notion 글에서 가져온 블로그 카드 썸네일 |
 
 `about/`, `publications/`, `blog/`, `cv/` 안의 짧은 HTML 파일은 이전 주소로 접속한 사람을 이 페이지의 해당 섹션으로 보내는 용도입니다. 평소에는 수정하지 않아도 됩니다.
 
