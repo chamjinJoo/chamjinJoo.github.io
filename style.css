@@ -64,6 +64,7 @@ main { min-width: 0; }
 .publication h3 { margin-top: .3rem; font-size: 1.12rem; line-height: 1.45; }
 .publication p { color: var(--muted); }
 .publication a { display: inline-block; margin-top: .75rem; font-weight: 600; }
+.empty-state { color: var(--muted); }
 .site-footer { max-width: 1080px; margin: 2.5rem auto; padding: 0 1.5rem; color: var(--muted); font-size: .9rem; }
 
 @media (max-width: 760px) {
