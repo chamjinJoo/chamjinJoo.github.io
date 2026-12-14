@@ -11,7 +11,6 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="site-name" href="/">Hello! My name is Chamjin 👋</a>
       <nav aria-label="Main navigation">
         <a href="#about" aria-current="location">About</a>
         <a href="#publications">Publications</a>
@@ -21,124 +20,122 @@
     </div>
   </header>
 
-  <div class="page-layout">
-    <aside class="profile" aria-label="Profile and contact information">
-      <img class="portrait" src="/images/profile.png" alt="Portrait of Chamjin Joo">
-      <h1>Chamjin Joo</h1>
-      <div class="profile-meta">
-        <span>he/his</span>
-        <div class="profile-social" role="group" aria-label="Contact and social profiles">
-          <a href="mailto:chamjin.joo@kaist.ac.kr" aria-label="Email" title="Email"><span aria-hidden="true">✉️</span></a>
-          <a href="https://scholar.google.com/citations?user=m_i-MUYAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><span aria-hidden="true">🎓</span></a>
-          <a href="https://github.com/chamjinJoo" aria-label="GitHub" title="GitHub"><span aria-hidden="true">🐙</span></a>
-          <a href="https://www.linkedin.com/in/chamjinjoo" aria-label="LinkedIn" title="LinkedIn"><span aria-hidden="true">💼</span></a>
-        </div>
-      </div>
-      <ul class="profile-education" aria-label="Education and affiliations">
-        <li><strong>B.S. KAIST EE</strong> <small>(Feb. 2019 ~ Feb. 2025)</small></li>
-        <li><strong>M.S. KAIST AI</strong><span>Brain x Machine Intelligence Lab</span> <small>(Feb. 2025 ~ Feb. 2027)</small></li>
-        <li><strong>Ph.D. (incoming) KAIST EE</strong><span>ACSS Lab</span> <small>(Feb. 2027 ~)</small></li>
-      </ul>
-      <p class="profile-location">Daejeon, Republic of Korea</p>
-    </aside>
-
-    <main id="main">
-      <section id="about" class="content-section" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <p>I am an M.S. student at KAIST's <a href="https://aibrain.kaist.ac.kr/">Brain x Machine Intelligence Lab</a>. After completing my M.S. in February 2027, I plan to pursue a Ph.D. in KAIST Electrical Engineering at the <a href="https://acss.kaist.ac.kr/">ACSS Lab</a> with Prof. SooJean Han.</p>
-        <p>My research interests include reinforcement learning, stochastic control, reliable decision-making under uncertainty, and multi-agent reinforcement learning.</p>
-      </section>
-
-      <section id="publications" class="content-section" aria-labelledby="publications-title">
-        <h2 id="publications-title">Publications</h2>
-        <article class="publication">
-          <h3><a href="https://openreview.net/forum?id=FOmIe6PtvT">Rethinking Credit Assignment in Cooperative MARL via Interventional Reward Response</a></h3>
-          <p>Chamjin Joo, Myoung Hoon Ha, and Sang Wan Lee</p>
-          <p><span role="img" aria-label="Machine learning">🤖</span> <strong class="venue-neurips">NeurIPS 2026</strong> · <img class="flag-emoji" src="/images/flag-australia.svg" alt="Australian flag"></p>
-        </article>
-      </section>
-
-      <section id="blog" class="content-section" aria-labelledby="blog-title">
-        <h2 id="blog-title">Blog Posts</h2>
-        <div class="blog-grid">
-          <article class="blog-card">
-            <a href="/blog/reproducing-kernel-hilbert-space/">
-              <img src="/images/blog-rkhs.png" alt="RKHS feature map and kernel diagram from the post">
-              <h3>Reproducing Kernel Hilbert Space</h3>
-            </a>
-          </article>
-        </div>
-      </section>
-
-      <section id="cv" class="content-section" aria-labelledby="cv-title">
-        <h2 id="cv-title">CV</h2>
-
-        <div class="cv-group">
-          <h3>Education</h3>
-          <div class="cv-entry">
-            <div>
-              <h4>Ph.D. in Electrical Engineering <span class="status">Planned</span></h4>
-              <p>KAIST, School of Electrical Engineering</p>
-              <p><a href="https://acss.kaist.ac.kr/">ACSS Lab</a> · Supervisor: <a href="https://acss.kaist.ac.kr/team/professor/">Prof. SooJean Han</a></p>
-            </div>
-            <p class="cv-date">From 2027 (planned)</p>
+  <main id="main" class="page-layout">
+    <section id="about" class="content-section about-section" aria-labelledby="about-title">
+      <div class="about-layout">
+        <div class="profile" aria-label="Profile and contact information">
+          <img class="portrait" src="/images/profile.png" alt="Portrait of Chamjin Joo">
+          <h1>Chamjin Joo</h1>
+          <div class="profile-social" role="group" aria-label="Contact and social profiles">
+            <a href="mailto:chamjin.joo@kaist.ac.kr" aria-label="Email" title="Email"><img src="/images/icons/email.svg" alt=""></a>
+            <a href="https://scholar.google.com/citations?user=m_i-MUYAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><img src="/images/icons/google-scholar.svg" alt=""></a>
+            <a href="https://github.com/chamjinJoo" aria-label="GitHub" title="GitHub"><img src="/images/icons/github.svg" alt=""></a>
+            <a href="https://www.linkedin.com/in/chamjinjoo" aria-label="LinkedIn" title="LinkedIn"><img src="/images/icons/linkedin.svg" alt=""></a>
           </div>
-          <div class="cv-entry">
-            <div>
-              <h4>M.S.</h4>
-              <p>KAIST, Kim Jaechul Graduate School of AI</p>
-              <p><a href="https://aibrain.kaist.ac.kr/">Brain x Machine Intelligence Lab</a> · Supervisor: Sang Wan Lee</p>
-            </div>
-            <p class="cv-date">Feb. 2025 – Feb. 2027</p>
-          </div>
-          <div class="cv-entry">
-            <div>
-              <h4>B.S. in Electrical Engineering</h4>
-              <p>KAIST, School of Electrical Engineering</p>
-            </div>
-            <p class="cv-date">Feb. 2019 – Feb. 2025</p>
-          </div>
+          <p class="profile-location">Daejeon, Republic of Korea</p>
         </div>
-
-        <div class="cv-group">
-          <h3>Research Interests</h3>
-          <ul class="compact-list">
-            <li>Reinforcement Learning</li>
-            <li>Stochastic Control</li>
-            <li>Optimization under Uncertainty</li>
-            <li>Safe and Reliable Decision-Making Systems</li>
-            <li>Multi-Agent Reinforcement Learning</li>
+        <div class="about-copy">
+          <h2 id="about-title">About</h2>
+          <p>I am an M.S. student at KAIST's <a href="https://aibrain.kaist.ac.kr/">Brain x Machine Intelligence Lab</a>. After completing my M.S. in February 2027, I plan to pursue a Ph.D. in KAIST Electrical Engineering at the <a href="https://acss.kaist.ac.kr/">ACSS Lab</a> with Prof. SooJean Han.</p>
+          <p>My research interests include reinforcement learning, stochastic control, reliable decision-making under uncertainty, and multi-agent reinforcement learning.</p>
+          <ul class="profile-education" aria-label="Education and affiliations">
+            <li><strong>Ph.D. (incoming) KAIST EE</strong><span>ACSS Lab</span> <small>(Feb. 2027 ~)</small></li>
+            <li><strong>M.S. KAIST AI</strong><span>Brain x Machine Intelligence Lab</span> <small>(Feb. 2025 ~ Feb. 2027)</small></li>
+            <li><strong>B.S. KAIST EE</strong> <small>(Feb. 2019 ~ Feb. 2025)</small></li>
           </ul>
         </div>
+      </div>
+    </section>
 
-        <div class="cv-group">
-          <h3>Research Experience</h3>
-          <div class="cv-entry">
-            <div>
-              <h4>Undergraduate Researcher · KAIST NICA Lab</h4>
-              <p>Studied computer vision methods for calcium imaging analysis.</p>
-            </div>
-            <p class="cv-date">Jun. 2023 – Dec. 2023</p>
-          </div>
-          <div class="cv-entry">
-            <div>
-              <h4>Undergraduate Researcher · KAIST Brain x Machine Intelligence Lab</h4>
-              <p>Studied reinforcement learning models based on hippocampal successor representations.</p>
-            </div>
-            <p class="cv-date">Feb. 2024 – Aug. 2024</p>
-          </div>
-        </div>
+    <section id="publications" class="content-section" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <article class="publication">
+        <h3><a href="https://openreview.net/forum?id=FOmIe6PtvT">Rethinking Credit Assignment in Cooperative MARL via Interventional Reward Response</a></h3>
+        <p>Chamjin Joo, Myoung Hoon Ha, and Sang Wan Lee</p>
+        <p><span role="img" aria-label="Machine learning">🤖</span> <strong class="venue-neurips">NeurIPS 2026</strong> · <img class="flag-emoji" src="/images/flag-australia.svg" alt="Australian flag"></p>
+      </article>
+    </section>
 
-        <div class="cv-group">
-          <h3>Military Service</h3>
-          <div class="cv-entry">
-            <div><h4>Republic of Korea Army · Sergeant</h4></div>
-            <p class="cv-date">Jul. 2021 – Jan. 2023</p>
+    <section id="blog" class="content-section" aria-labelledby="blog-title">
+      <h2 id="blog-title">Blog Posts</h2>
+      <div class="blog-grid">
+        <article class="blog-card">
+          <a href="/blog/reproducing-kernel-hilbert-space/">
+            <img src="/images/blog-rkhs.png" alt="RKHS feature map and kernel diagram from the post">
+            <h3>Reproducing Kernel Hilbert Space</h3>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="cv" class="content-section" aria-labelledby="cv-title">
+      <h2 id="cv-title">CV</h2>
+
+      <div class="cv-group">
+        <h3>Education</h3>
+        <div class="cv-entry">
+          <div>
+            <h4>Ph.D. in Electrical Engineering <span class="status">Planned</span></h4>
+            <p>KAIST, School of Electrical Engineering</p>
+            <p><a href="https://acss.kaist.ac.kr/">ACSS Lab</a> · Supervisor: <a href="https://acss.kaist.ac.kr/team/professor/">Prof. SooJean Han</a></p>
           </div>
+          <p class="cv-date">From 2027 (planned)</p>
         </div>
-      </section>
-    </main>
-  </div>
+        <div class="cv-entry">
+          <div>
+            <h4>M.S.</h4>
+            <p>KAIST, Kim Jaechul Graduate School of AI</p>
+            <p><a href="https://aibrain.kaist.ac.kr/">Brain x Machine Intelligence Lab</a> · Supervisor: Sang Wan Lee</p>
+          </div>
+          <p class="cv-date">Feb. 2025 – Feb. 2027</p>
+        </div>
+        <div class="cv-entry">
+          <div>
+            <h4>B.S. in Electrical Engineering</h4>
+            <p>KAIST, School of Electrical Engineering</p>
+          </div>
+          <p class="cv-date">Feb. 2019 – Feb. 2025</p>
+        </div>
+      </div>
+
+      <div class="cv-group">
+        <h3>Research Interests</h3>
+        <ul class="compact-list">
+          <li>Reinforcement Learning</li>
+          <li>Stochastic Control</li>
+          <li>Optimization under Uncertainty</li>
+          <li>Safe and Reliable Decision-Making Systems</li>
+          <li>Multi-Agent Reinforcement Learning</li>
+        </ul>
+      </div>
+
+      <div class="cv-group">
+        <h3>Research Experience</h3>
+        <div class="cv-entry">
+          <div>
+            <h4>Undergraduate Researcher · KAIST NICA Lab</h4>
+            <p>Studied computer vision methods for calcium imaging analysis.</p>
+          </div>
+          <p class="cv-date">Jun. 2023 – Dec. 2023</p>
+        </div>
+        <div class="cv-entry">
+          <div>
+            <h4>Undergraduate Researcher · KAIST Brain x Machine Intelligence Lab</h4>
+            <p>Studied reinforcement learning models based on hippocampal successor representations.</p>
+          </div>
+          <p class="cv-date">Feb. 2024 – Aug. 2024</p>
+        </div>
+      </div>
+
+      <div class="cv-group">
+        <h3>Military Service</h3>
+        <div class="cv-entry">
+          <div><h4>Republic of Korea Army · Sergeant</h4></div>
+          <p class="cv-date">Jul. 2021 – Jan. 2023</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="site-footer">© Chamjin Joo</footer>
   <script>
