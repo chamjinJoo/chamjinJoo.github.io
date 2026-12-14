@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap");
 
 :root {
   color-scheme: light;
@@ -86,6 +86,7 @@ main { min-width: 0; }
 .publication h3 a { text-decoration: none; }
 .publication h3 a:hover { text-decoration: underline; }
 .publication p { color: var(--muted); }
+.news-announcement { font-size: 1.05rem; }
 .venue-neurips { color: #68448b; }
 .flag-emoji { width: 1.3em; height: 1.3em; vertical-align: -.25em; }
 .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.25rem; }
@@ -99,10 +100,11 @@ main { min-width: 0; }
 .post-back { display: inline-block; margin-bottom: 1rem; }
 .post-frame { display: block; width: 100%; height: 80vh; min-height: 600px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 .post-fallback { margin: 0 0 .75rem; color: var(--muted); font-size: .9rem; }
-.cv-group + .cv-group { margin-top: 1.75rem; }
-.cv-group > h3 { margin: 0 0 .5rem; font-size: 1.18rem; }
-.cv-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
-.cv-entry:last-child { border-bottom: 0; padding-bottom: 0; }
+.cv-group + .cv-group { margin-top: 2.25rem; }
+.cv-group > h3 { margin: 0 0 .85rem; font: 500 .98rem/1.4 "Roboto Mono", ui-monospace, Consolas, monospace; letter-spacing: .2em; text-transform: uppercase; }
+.cv-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; padding: .45rem 0; }
+.cv-entry + .cv-entry { margin-top: .85rem; }
+.cv-entry:last-child { padding-bottom: 0; }
 .cv-entry h4 { margin: 0 0 .25rem; font-size: 1.05rem; }
 .cv-entry p { margin: .35rem 0 0; }
 .cv-entry .cv-date { margin: 0; color: var(--muted); white-space: nowrap; text-align: right; }

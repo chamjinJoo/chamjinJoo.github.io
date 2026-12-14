@@ -1,12 +1,12 @@
 # 개인 홈페이지 관리 방법
 
-홈페이지의 About, Publications, Blog Posts, CV 목록은 모두 `index.html` 한 페이지에 있습니다. 블로그 카드를 누르면 이 사이트의 개별 글 주소로 이동해 공개된 Notion 글을 보여줍니다. 상단 메뉴는 읽고 있는 섹션을 자동으로 강조합니다. Jekyll, Ruby, npm, 빌드 과정은 필요하지 않습니다.
+홈페이지의 About, News, Publications, Blog Posts, CV 목록은 모두 `index.html` 한 페이지에 있습니다. 블로그 카드를 누르면 이 사이트의 개별 글 주소로 이동해 공개된 Notion 글을 보여줍니다. 상단 메뉴는 읽고 있는 섹션을 자동으로 강조합니다. Jekyll, Ruby, npm, 빌드 과정은 필요하지 않습니다.
 
 ## 자주 편집할 파일
 
 | 파일 | 수정할 내용 |
 | --- | --- |
-| `index.html` | 소개, 연락처, 논문, 블로그 카드, CV |
+| `index.html` | 소개, 소식, 연락처, 논문, 블로그 카드, CV |
 | `style.css` | 색상, 글꼴, 간격, 화면 배치 |
 | `images/profile.png` | 프로필 사진 (같은 이름의 파일로 교체) |
 | `images/blog-rkhs.png` | 첫 Notion 글에서 가져온 블로그 카드 썸네일 |
