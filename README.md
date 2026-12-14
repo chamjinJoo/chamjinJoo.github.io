@@ -15,8 +15,6 @@
 
 호주 국기 그림(`images/flag-australia.svg`)은 [Twemoji](https://github.com/jdecked/twemoji)의 [CC BY 4.0](https://github.com/jdecked/twemoji/blob/main/LICENSE-GRAPHICS) 이모지입니다.
 
-연락처 아이콘(`images/icons/`)은 [Font Awesome Free](https://fontawesome.com/)의 [CC BY 4.0](https://github.com/FortAwesome/Font-Awesome/blob/6.x/LICENSE.txt) SVG를 사용하며, 사이트 색상에 맞게 색을 조정했습니다.
-
 ## Notion 블로그 글 추가하기
 
 1. Notion 글의 `Share → Publish`에서 웹에 게시한 뒤 `Embed this page → Copy this code`를 누릅니다. 공개된 Notion 글의 본문 수정은 사이트에 자동 반영됩니다.
