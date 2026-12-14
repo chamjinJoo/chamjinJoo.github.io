@@ -13,10 +13,10 @@
     <div class="header-inner">
       <a class="site-name" href="/">Hello! My name is Chamjin 👋</a>
       <nav aria-label="Main navigation">
-        <a href="/#about" aria-current="page">About</a>
+        <a href="#about" aria-current="location">About</a>
         <a href="#publications">Publications</a>
-        <a href="/blog/">Blog Posts</a>
-        <a href="/cv/">CV</a>
+        <a href="#blog">Blog Posts</a>
+        <a href="#cv">CV</a>
       </nav>
     </div>
   </header>
@@ -48,14 +48,125 @@
         <article class="publication">
           <h3>Rethinking Credit Assignment in Cooperative MARL via Interventional Reward Response</h3>
           <p>Chamjin Joo, Myoung Hoon Ha, and Sang Wan Lee</p>
-          <p><span role="img" aria-label="Machine learning">🤖</span> <strong class="venue-neurips">NeurIPS 2026</strong> · <span role="img" aria-label="Australia">🇦🇺</span> Sydney</p>
+          <p><span role="img" aria-label="Machine learning">🤖</span> <strong class="venue-neurips">NeurIPS 2026</strong> · <img class="flag-emoji" src="/images/flag-australia.svg" alt="Australian flag"></p>
           <a href="https://openreview.net/forum?id=FOmIe6PtvT">Paper ↗</a>
         </article>
       </section>
 
+      <section id="blog" class="content-section" aria-labelledby="blog-title">
+        <h2 id="blog-title">Blog Posts</h2>
+        <p class="empty-state">No posts yet.</p>
+        <!-- Add new posts here as <article class="blog-post"> elements. See README.md. -->
+      </section>
+
+      <section id="cv" class="content-section" aria-labelledby="cv-title">
+        <h2 id="cv-title">CV</h2>
+
+        <div class="cv-group">
+          <h3>Education</h3>
+          <div class="cv-entry">
+            <div>
+              <h4>Ph.D. in Electrical Engineering <span class="status">Planned</span></h4>
+              <p>KAIST, School of Electrical Engineering</p>
+              <p><a href="https://acss.kaist.ac.kr/">ACSS Lab</a> · Supervisor: <a href="https://acss.kaist.ac.kr/team/professor/">Prof. SooJean Han</a></p>
+            </div>
+            <p class="cv-date">From 2027 (planned)</p>
+          </div>
+          <div class="cv-entry">
+            <div>
+              <h4>M.S.</h4>
+              <p>KAIST, Kim Jaechul Graduate School of AI</p>
+              <p><a href="https://aibrain.kaist.ac.kr/">Brain x Machine Intelligence Lab</a> · Supervisor: Sang Wan Lee</p>
+            </div>
+            <p class="cv-date">Feb. 2025 – Feb. 2027</p>
+          </div>
+          <div class="cv-entry">
+            <div>
+              <h4>B.S. in Electrical Engineering</h4>
+              <p>KAIST, School of Electrical Engineering</p>
+            </div>
+            <p class="cv-date">Feb. 2019 – Feb. 2025</p>
+          </div>
+        </div>
+
+        <div class="cv-group">
+          <h3>Research Interests</h3>
+          <ul class="compact-list">
+            <li>Reinforcement Learning</li>
+            <li>Stochastic Control</li>
+            <li>Optimization under Uncertainty</li>
+            <li>Safe and Reliable Decision-Making Systems</li>
+            <li>Multi-Agent Reinforcement Learning</li>
+          </ul>
+        </div>
+
+        <div class="cv-group">
+          <h3>Research Experience</h3>
+          <div class="cv-entry">
+            <div>
+              <h4>Undergraduate Researcher · KAIST NICA Lab</h4>
+              <p>Studied computer vision methods for calcium imaging analysis.</p>
+            </div>
+            <p class="cv-date">Jun. 2023 – Dec. 2023</p>
+          </div>
+          <div class="cv-entry">
+            <div>
+              <h4>Undergraduate Researcher · KAIST Brain x Machine Intelligence Lab</h4>
+              <p>Studied reinforcement learning models based on hippocampal successor representations.</p>
+            </div>
+            <p class="cv-date">Feb. 2024 – Aug. 2024</p>
+          </div>
+        </div>
+
+        <div class="cv-group">
+          <h3>Military Service</h3>
+          <div class="cv-entry">
+            <div><h4>Republic of Korea Army · Sergeant</h4></div>
+            <p class="cv-date">Jul. 2021 – Jan. 2023</p>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
   <footer class="site-footer">© Chamjin Joo</footer>
+  <script>
+    const sections = [...document.querySelectorAll('main > section[id]')];
+    const links = [...document.querySelectorAll('nav a[href^="#"]')];
+    const header = document.querySelector('.site-header');
+    let scheduled = false;
+
+    function updateActiveSection() {
+      const headerHeight = header.getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--header-offset', `${headerHeight + 24}px`);
+      const threshold = headerHeight + 36;
+      let active = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= threshold) active = section;
+      }
+      for (const link of links) {
+        if (link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+      scheduled = false;
+    }
+
+    function scheduleUpdate() {
+      if (!scheduled) {
+        scheduled = true;
+        requestAnimationFrame(updateActiveSection);
+      }
+    }
+
+    addEventListener('scroll', scheduleUpdate, { passive: true });
+    addEventListener('resize', scheduleUpdate);
+    addEventListener('load', () => {
+      if (location.hash) {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+      }
+      scheduleUpdate();
+    });
+    scheduleUpdate();
+  </script>
 </body>
 </html>
