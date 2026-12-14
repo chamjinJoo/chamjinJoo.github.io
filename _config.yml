@@ -32,23 +32,23 @@ author:
   location         : "Daejeon, Republic of Korea"
   employer         : "KAIST"
   uri              : # URL
-  email            : "oscar331@kaist.ac.kr" 
+  email            : "chamjin.joo@kaist.ac.kr" 
 
   # Academic websites
   academia         : # URL
   arxiv            : # URL - Update with the correct link to your profile
-  googlescholar    : "https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
+  googlescholar    : "https://scholar.google.com/citations?user=m_i-MUYAAAAJ&hl=en"
 
   # Repositories and software development
   bitbucket        : # Username - Update with your username on the site
   codepen          : # Username
   dribbble         : # Username
-  github           : "academicpages"
+  github           : "chamjinJoo" # Username - Update with your username on the site
   kaggle           : # Username  
   stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
 
   # Social media
-  linkedin         : # Username - Update with your username on the site
+  linkedin         : "chamjinjoo" # Username - Update with your username on the site
 
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
@@ -57,7 +57,7 @@ publication_category:
   manuscripts:
     title: 'Journal Articles'    
   conferences:
-    title: 'Conference Papers'
+    title: '(NeurIPS 2026) Rethinking Credit Assignment in Cooperative MARL via Interventional Reward Response, Chamjin Joo, Jae Sung Park, Myoung Hoon Ha, and Sang Wan Lee'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews
