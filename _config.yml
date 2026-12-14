@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Chamjin Joo / Personal Website"
 title_separator          : "-"
 name                     : &name "Chamjin Joo"
-description              : &description "M.S. student in KimJae Chul Graduate student of AI, KAIST"   # Update this with a general description of your site, this is the default if not overridden by a page
+description              : &description "M.S. student at the Kim Jaechul Graduate School of AI, KAIST"
 url                      : "https://chamjinJoo.github.io" # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -26,9 +26,7 @@ author:
   avatar           : "profile.png"
   name             : "Chamjin Joo"
   pronouns         : "he/his"  
-  bio              : >
-                      "M.S. student interested in Reinforcement Learning,
-                      Multi-Agent Reinforcement Learning, and Causal Inference."
+  bio              : "M.S. student interested in reinforcement learning, multi-agent reinforcement learning, and causal inference."
   location         : "Daejeon, Republic of Korea"
   employer         : "KAIST"
   uri              : # URL
@@ -52,18 +50,14 @@ author:
 
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
-  books:
-    title: 'Books'
-  manuscripts:
-    title: 'Journal Articles'    
   conferences:
-    title: '(NeurIPS 2026) Rethinking Credit Assignment in Cooperative MARL via Interventional Reward Response, Chamjin Joo, Jae Sung Park, Myoung Hoon Ha, and Sang Wan Lee'
+    title: 'Conference Papers'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews
 breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
-future                   : true
+future                   : false
 read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
 talkmap_link             : false      #change to true to add link to talkmap on talks page
 comments:
@@ -93,7 +87,7 @@ staticman:
       options:
         format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
 atom_feed:
-  hide                   : false     # change to true to hide the RSS feed in the footer
+  hide                   : true
   path                   : # blank (default) uses feed.xml
 
 
@@ -132,8 +126,19 @@ analytics:
 include:
   - .htaccess
   - _pages
-  - files
 exclude:
+  - README.md
+  - docker-compose.yaml
+  - profile.png
+  - markdown_generator
+  - scripts
+  - talkmap
+  - files
+  - images/500x300.png
+  - images/bio-photo-2.jpg
+  - images/bio-photo.jpg
+  - images/editing-talk.png
+  - images/wiki
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -192,12 +197,6 @@ collections:
   publications:
     output: true
     permalink: /:collection/:path/
-  portfolio:
-    output: true
-    permalink: /:collection/:path/
-  talks:
-    output: true
-    permalink: /:collection/:path/
 
 
 # These settings control how pages and collections are included in the site
@@ -220,15 +219,6 @@ defaults:
     values:
       layout: single
       author_profile: true
-  # _teaching
-  - scope:
-      path: ""
-      type: teaching
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
   # _publications
   - scope:
       path: ""
@@ -236,25 +226,8 @@ defaults:
     values:
       layout: single
       author_profile: true
-      share: true
-      comments: true
-  # _portfolio
-  - scope:
-      path: ""
-      type: portfolio
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comment: true
-  # _talks
-  - scope:
-      path: ""
-      type: talks
-    values:
-      layout: talk
-      author_profile: true
-      share: true
+      share: false
+      comments: false
 
 
 # Sass/SCSS
