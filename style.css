@@ -53,6 +53,10 @@ nav a[aria-current="location"], nav a[aria-current="page"] { color: #173a66; bac
 .profile h1 { font-size: 1.5rem; line-height: 1.25; margin: 1.25rem 0 .2rem; }
 .profile p { color: var(--muted); font-size: .95rem; margin: .65rem 0; }
 .profile .profile-subtitle { margin-top: 0; }
+.profile-education { margin: 1rem 0; padding: 0; list-style: none; font-size: .9rem; line-height: 1.45; }
+.profile-education li + li { margin-top: .85rem; }
+.profile-education strong, .profile-education span { display: block; }
+.profile-education span { color: var(--muted); }
 .contact-links { padding: 1rem 0 0; margin: 1rem 0 0; list-style: none; border-top: 1px solid var(--line); }
 .contact-links li + li { margin-top: .4rem; }
 
