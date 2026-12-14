@@ -55,10 +55,13 @@ nav a[aria-current="location"], nav a[aria-current="page"] { color: #173a66; bac
 .profile .profile-subtitle { margin-top: 0; }
 .profile-education { margin: 1rem 0; padding: 0; list-style: none; font-size: .9rem; line-height: 1.45; }
 .profile-education li + li { margin-top: .85rem; }
-.profile-education strong, .profile-education span { display: block; }
+.profile-education strong, .profile-education span, .profile-education small { display: block; }
 .profile-education span { color: var(--muted); }
+.profile-education small { margin-top: .1rem; color: var(--muted); font-size: .82rem; }
 .contact-links { padding: 1rem 0 0; margin: 1rem 0 0; list-style: none; border-top: 1px solid var(--line); }
 .contact-links li + li { margin-top: .4rem; }
+.contact-links a { display: inline-flex; align-items: center; gap: .5rem; }
+.contact-icon { width: 1.1rem; height: 1.1rem; flex: none; }
 
 main { min-width: 0; }
 .content-section { padding: 1.75rem 2rem; scroll-margin-top: var(--header-offset, 7rem); }
