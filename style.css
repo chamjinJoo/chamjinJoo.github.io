@@ -475,7 +475,12 @@ main { min-width: 0; }
 }
 
 .publications-content blockquote > h3 a {
+  font-family: "Times New Roman", Times, serif;
   text-decoration: none;
+}
+
+.publications-content blockquote > h3 + p {
+  font-weight: 600;
 }
 
 .publications-content blockquote > h3 a:hover {
