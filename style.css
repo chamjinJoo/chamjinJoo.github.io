@@ -328,6 +328,7 @@ main { min-width: 0; }
 
 /* News: 제목 크기, 소식 글자, 오른쪽 날짜 */
 #news > h3 {
+  margin-top: 0;
   font-size: 1.4rem;
 }
 
