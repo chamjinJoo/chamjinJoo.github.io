@@ -1,20 +1,24 @@
 
+/* 사이트 글꼴: 본문 Nunito Sans, CV 소제목 Roboto Mono */
 @import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap");
 
+/* 공통 색상: 글자, 보조 글자, 테두리, 링크, 카드, 페이지 배경 */
 :root {
   color-scheme: light;
-  --ink: #18243a;
-  --muted: #566579;
-  --line: #e1e6ed;
-  --accent: #215895;
-  --surface: #fff;
-  --background: #f6f8fb;
+  --ink: #000000;         /* 기본 글자 */
+  --muted: #000000;       /* 날짜와 설명 등 보조 글자 */
+  --line: #e1e6ed;        /* 카드 테두리 */
+  --accent: #215895;      /* 링크 */
+  --surface: #fff;        /* 카드 배경 */
+  --background: #f6f8fb; /* 페이지 배경 */
 }
 
 * { box-sizing: border-box; }
 
+/* 메뉴에서 섹션으로 이동할 때 부드럽게 스크롤 */
 html { scroll-behavior: smooth; }
 
+/* 페이지 전체의 기본 글꼴과 크기(16px), 줄간격(1.65) */
 body {
   margin: 0;
   background: var(--background);
@@ -22,10 +26,12 @@ body {
   font: 16px/1.65 "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* 일반 링크의 색상과 키보드 포커스 표시 */
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: #153d6b; }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
+/* 키보드 사용자가 본문으로 바로 이동하는 숨김 링크 */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -36,8 +42,7 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 .skip-link:focus { left: 1rem; z-index: 10; }
 
-
-/* Header */
+/* 상단 메뉴: 위치, 폭, 각 탭의 글꼴과 선택 상태 */
 
 .site-header {
   position: sticky;
@@ -47,6 +52,7 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   border-bottom: 1px solid var(--line);
 }
 
+/* 상단 메뉴의 최대 폭과 좌우 여백 */
 .header-inner {
   max-width: 1280px;
   margin: auto;
@@ -62,6 +68,7 @@ nav {
   gap: .3rem;
 }
 
+/* About, News 등 메뉴 탭의 글꼴과 크기 */
 nav a {
   color: var(--ink);
   font-family: "Times New Roman", Times, serif;
@@ -76,6 +83,7 @@ nav a:hover {
   text-decoration: underline;
 }
 
+/* 현재 보고 있는 섹션의 강조 색상 */
 nav a[aria-current="location"],
 nav a[aria-current="page"] {
   color: #173a66;
@@ -83,8 +91,7 @@ nav a[aria-current="page"] {
   font-weight: 700;
 }
 
-
-/* Page layout */
+/* 공통 페이지 폭과 흰색 섹션 카드 */
 
 .page-layout {
   max-width: 1280px;
@@ -94,6 +101,7 @@ nav a[aria-current="page"] {
 
 main { min-width: 0; }
 
+/* News, Publications, Blog Posts, CV 카드의 여백과 테두리 */
 .content-section {
   padding: 1.75rem 2rem;
   background: var(--surface);
@@ -106,12 +114,21 @@ main { min-width: 0; }
   margin-top: 1.5rem;
 }
 
+/* About, Publications, Blog Posts, CV의 큰 제목 크기 */
 .content-section h2 {
   margin: 0 0 1rem;
   font-size: 1.6rem;
   line-height: 1.3;
 }
 
+/* 큰 제목과 News 제목의 글꼴 */
+.content-section h2,
+#news > h3 {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 550;
+}
+
+/* 작은 제목의 기본 크기; News 크기는 아래에서 별도 지정 */
 .content-section h3 {
   margin: 1.5rem 0 .35rem;
   font-size: 1.05rem;
@@ -121,8 +138,7 @@ main { min-width: 0; }
   margin: .5rem 0 0;
 }
 
-
-/* About section */
+/* About: 사진, 소개, 학력, 연락처의 배치 */
 
 .content-section.about-section {
   padding: 0;
@@ -131,6 +147,7 @@ main { min-width: 0; }
   border-radius: 0;
 }
 
+/* 데스크톱에서 사진/이름은 왼쪽, 소개/학력은 오른쪽 */
 .about-layout {
   --profile-width: 270px;
   --profile-gap: 2rem;
@@ -146,6 +163,7 @@ main { min-width: 0; }
   gap: 1.25rem var(--profile-gap);
 }
 
+/* 프로필 사진: 원본 비율 유지 */
 .portrait {
   grid-area: portrait;
   display: block;
@@ -169,17 +187,11 @@ main { min-width: 0; }
   min-width: 0;
 }
 
+/* 사진 아래 이름과 현재 소속 */
 .profile-summary h1 {
   font-size: 1.5rem;
   line-height: 1.25;
   margin: 0 0 .2rem;
-}
-
-.profile-summary .profile-current {
-  margin: .4rem 0 .3rem;
-  color: var(--muted);
-  font-size: .95rem;
-  line-height: 1.45;
 }
 
 .profile-summary p {
@@ -189,48 +201,25 @@ main { min-width: 0; }
   line-height: 1.45;
 }
 
+/* About 소개 문단의 줄간격 */
 .about-intro p {
   line-height: 1.4;
 }
 
-
-/* Education */
+/* About의 Education: 제목과 세 학위의 가로 배치 */
 
 .about-details .education-title {
   margin: 0 0 .35rem;
 }
 
+/* 학력 전체의 글자 크기와 줄간격 */
 .profile-education {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 1.5rem;
   margin: .5rem 0 0;
-  padding: 0;
-  list-style: none;
   font-size: .85rem;
   line-height: 1.3;
 }
 
-.profile-education .degree-lab {
-  display: inline;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.profile-education span {
-  color: var(--muted);
-}
-
-.profile-education small {
-  margin-top: .1rem;
-  color: var(--muted);
-  font-size: .82rem;
-}
-
-.profile-education {
-  display: block;
-}
-
+/* 학위 3개를 나란히 표시 */
 .profile-education ul {
   display: grid;
   grid-template-columns: repeat(3, auto);
@@ -248,8 +237,7 @@ main { min-width: 0; }
   color: var(--ink);
 }
 
-
-/* Social links and contact */
+/* 소셜 아이콘과 이메일 연락처 */
 
 .profile-links {
   grid-area: links;
@@ -268,6 +256,7 @@ main { min-width: 0; }
   flex-shrink: 0;
 }
 
+/* Google Scholar, GitHub, LinkedIn 아이콘 버튼 크기 */
 .profile-social a {
   display: inline-flex;
   align-items: center;
@@ -289,6 +278,7 @@ main { min-width: 0; }
   background: #e7eef8;
 }
 
+/* Contact 제목과 이메일 주소를 한 줄에 배치 */
 .profile-contact {
   display: flex;
   align-items: center;
@@ -302,6 +292,7 @@ main { min-width: 0; }
   margin: 0;
 }
 
+/* 이메일 링크의 간격과 글자 크기 */
 .contact-link {
   display: inline-flex;
   align-items: center;
@@ -330,74 +321,14 @@ main { min-width: 0; }
   overflow-wrap: anywhere;
 }
 
-
-/* Publications */
-
-.publication {
-  display: grid;
-  grid-template-columns: minmax(220px, 31%) minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: center;
-}
-
-.publication + .publication {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-}
-
-.publication-thumbnail {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
-}
-
-.publication h3 {
-  margin-top: .3rem;
-  font-size: 1.12rem;
-  line-height: 1.45;
-}
-
-.publication h3 a {
-  text-decoration: none;
-}
-
-.publication h3 a:hover {
-  text-decoration: underline;
-}
-
-.publication p {
-  color: var(--muted);
-}
-
+/* News에서 NeurIPS 학회명에 쓰는 보라색 */
 .venue-neurips {
   color: #68448b;
 }
 
-.flag-emoji {
-  width: 1.3em;
-  height: 1.3em;
-  vertical-align: -.25em;
-}
-
-
-/* News */
-
-.news-announcement {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1rem;
-  align-items: start;
-  font-size: .9rem;
-}
-
-.news-date {
-  color: var(--muted);
-  white-space: nowrap;
-  text-align: right;
+/* News: 제목 크기, 소식 글자, 오른쪽 날짜 */
+#news > h3 {
+  font-size: 1.4rem;
 }
 
 .news-content ul {
@@ -406,6 +337,7 @@ main { min-width: 0; }
   list-style: none;
 }
 
+/* 소식 본문의 글자 크기; 두 번째 칸이 날짜 */
 .news-content li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -422,6 +354,7 @@ main { min-width: 0; }
   margin: 0;
 }
 
+/* 각 소식의 마지막 문단(날짜)을 오른쪽 정렬 */
 .news-content li p:last-child {
   color: var(--muted);
   white-space: nowrap;
@@ -432,6 +365,7 @@ main { min-width: 0; }
   font-style: normal;
 }
 
+/* Publications: publications.md의 > 묶음 하나가 논문 카드 하나 */
 .publications-content blockquote {
   display: grid;
   grid-template-columns: minmax(220px, 31%) minmax(0, 1fr);
@@ -454,6 +388,7 @@ main { min-width: 0; }
   margin: 0;
 }
 
+/* 첫 문단의 이미지 = 논문 썸네일 */
 .publications-content blockquote > p:first-child img {
   display: block;
   width: 100%;
@@ -469,34 +404,37 @@ main { min-width: 0; }
   margin: 0;
 }
 
+/* h3 = 논문 제목의 줄간격 */
 .publications-content blockquote > h3 {
   font-size: 1.12rem;
   line-height: 1.45;
 }
 
+/* 논문 제목 링크의 색상, 크기, 굵기 */
 .publications-content blockquote > h3 a {
-  font-family: "Times New Roman", Times, serif;
-  text-decoration: none;
-}
-
-.publications-content blockquote > h3 + p {
+  color: #000F;
+  font-size: 1.05rem;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .publications-content blockquote > h3 a:hover {
   text-decoration: underline;
 }
 
+/* 제목 아래 문단 = 저자와 학회 정보 */
 .publications-content blockquote > p:not(:first-child) {
   color: var(--muted);
 }
 
+/* 마지막 문단의 호주 국기 크기 */
 .publications-content blockquote > p:last-child img {
   width: 1.3em;
   height: 1.3em;
   vertical-align: -.25em;
 }
 
+/* Blog Posts: blog.md의 > 묶음 하나가 블로그 카드 하나 */
 .blog-content {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
@@ -518,6 +456,7 @@ main { min-width: 0; }
   margin: 0;
 }
 
+/* 블로그 카드의 썸네일 크기와 비율 */
 .blog-content blockquote p img {
   display: block;
   width: 100%;
@@ -526,6 +465,7 @@ main { min-width: 0; }
   background: #fff;
 }
 
+/* 블로그 카드 제목과 안쪽 여백 */
 .blog-content blockquote h3 a {
   display: block;
   padding: 1rem;
@@ -538,48 +478,7 @@ main { min-width: 0; }
   text-decoration: underline;
 }
 
-
-/* Blog */
-
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 1.25rem;
-}
-
-.blog-card {
-  overflow: hidden;
-  width: 100%;
-  max-width: 320px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-.blog-card a {
-  display: block;
-  height: 100%;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.blog-card a:hover h3 {
-  color: var(--accent);
-  text-decoration: underline;
-}
-
-.blog-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  background: #fff;
-}
-
-.blog-card h3 {
-  margin: 0;
-  padding: 1rem;
-  font-size: 1.05rem;
-}
+/* Notion 블로그 상세 페이지: 제목, 돌아가기 링크, 임베드 창 */
 
 .post-layout {
   max-width: 1100px;
@@ -598,6 +497,7 @@ main { min-width: 0; }
   margin-bottom: 1rem;
 }
 
+/* Notion 임베드 창 높이와 테두리 */
 .post-frame {
   display: block;
   width: 100%;
@@ -614,62 +514,14 @@ main { min-width: 0; }
   font-size: .9rem;
 }
 
-
-/* CV */
+/* CV: 전체 글자 크기, 소제목, 항목, 날짜, 관심 분야 목록 */
 
 #cv {
   font-size: .875rem;
   line-height: 1.45;
 }
 
-.cv-group + .cv-group {
-  margin-top: 2rem;
-}
-
-.cv-group > h3 {
-  margin: 0 0 .6rem;
-  font: 500 .88rem/1.3 "Roboto Mono", ui-monospace, Consolas, monospace;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-}
-
-.cv-entry {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: .7rem 2rem;
-  padding: .3rem 0;
-}
-
-.cv-entry + .cv-entry {
-  margin-top: .6rem;
-}
-
-.cv-entry:last-child {
-  padding-bottom: 0;
-}
-
-.cv-entry h4 {
-  margin: 0 0 .15rem;
-  font-size: .9rem;
-}
-
-.cv-entry p {
-  margin: .2rem 0 0;
-}
-
-.cv-entry .cv-date {
-  margin: 0;
-  color: var(--muted);
-  white-space: nowrap;
-  text-align: right;
-}
-
-.status {
-  color: var(--muted);
-  font-size: .85rem;
-  font-weight: 400;
-}
-
+/* Education, Research Interests 같은 CV 소제목 */
 .cv-content > h3 {
   margin: 2rem 0 .6rem;
   font: 500 .88rem/1.3 "Roboto Mono", ui-monospace, Consolas, monospace;
@@ -681,6 +533,7 @@ main { min-width: 0; }
   margin-top: 0;
 }
 
+/* 학위/경력 제목과 날짜를 한 줄에 배치 */
 .cv-content > h4 {
   display: flex;
   flex-wrap: wrap;
@@ -689,6 +542,7 @@ main { min-width: 0; }
   font-size: .9rem;
 }
 
+/* CV 날짜는 오른쪽에, 기울임꼴 없이 표시 */
 .cv-content > h4 em {
   margin-left: auto;
   color: var(--muted);
@@ -701,26 +555,14 @@ main { min-width: 0; }
   margin: .2rem 0 0;
 }
 
+/* Research Interests 목록의 열 개수 */
 .cv-content > ul {
   columns: 2;
   margin: .5rem 0 0;
   padding-left: 1.2rem;
 }
 
-.compact-list {
-  margin: .35rem 0 0;
-  padding-left: 1.4rem;
-  columns: 2;
-  column-gap: 2.5rem;
-}
-
-.compact-list li {
-  break-inside: avoid;
-  padding: .08rem 0;
-}
-
-
-/* Footer */
+/* 페이지 하단 저작권 표시 */
 
 .site-footer {
   max-width: 1280px;
@@ -730,8 +572,7 @@ main { min-width: 0; }
   font-size: .9rem;
 }
 
-
-/* Responsive layout */
+/* 좁은 화면: About을 세로로 배치하고 논문/뉴스/CV를 한 열로 표시 */
 
 @media (max-width: 760px) {
 
@@ -773,11 +614,6 @@ main { min-width: 0; }
     font-size: .85rem;
   }
 
-  .profile-education {
-    grid-template-columns: 1fr;
-    gap: .85rem;
-  }
-
   .profile-education ul {
     grid-template-columns: 1fr;
     gap: .85rem;
@@ -812,39 +648,8 @@ main { min-width: 0; }
     columns: 1;
   }
 
-  .news-announcement {
-    grid-template-columns: 1fr;
-    gap: .15rem;
-  }
-
-  .news-date {
-    justify-self: end;
-  }
-
-  .publication {
-    grid-template-columns: 1fr;
-    gap: .75rem;
-  }
-
-  .publication-thumbnail {
-    max-width: 480px;
-  }
-
   .content-section {
     padding: 1.5rem;
-  }
-
-  .cv-entry {
-    grid-template-columns: 1fr;
-    gap: .25rem;
-  }
-
-  .cv-entry .cv-date {
-    text-align: left;
-  }
-
-  .compact-list {
-    columns: 1;
   }
 
   .post-layout {
@@ -856,7 +661,7 @@ main { min-width: 0; }
   }
 }
 
-
+/* 매우 좁은 화면: 사진과 이름 영역을 조금 더 축소 */
 @media (max-width: 380px) {
 
   .about-layout {
@@ -869,7 +674,7 @@ main { min-width: 0; }
   }
 }
 
-
+/* 사용자가 동작 줄이기를 선택한 경우 부드러운 스크롤을 끔 */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
