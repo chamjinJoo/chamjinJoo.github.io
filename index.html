@@ -1,4 +1,5 @@
-
+---
+---
 <!doctype html>
 <html lang="en">
 
@@ -40,53 +41,26 @@
         <!-- Profile summary -->
 
         <div class="profile-summary" aria-label="Current affiliation">
-          <h1>Chamjin Joo</h1>
-          <p class="profile-current">
-            M.S. student KAIST<br>
-            Brain x Machine Intelligence Lab
-          </p>
+          {% capture profile_content %}{% include content/profile.md %}{% endcapture %}
+          {{ profile_content | markdownify }}
         </div>
 
         <!-- Introduction -->
 
         <div class="about-intro">
-
           <h2 id="about-title">About</h2>
-
-          <p>Hi! My name is Chamjin Joo, an M.S. student at KAIST AI under the supervision of <a href="https://acss.kaist.ac.kr/">Prof. Sang Wan Lee</a> (Brain x Machine Intelligence Lab). Before graduate school, I got my Bachelor's degree from KAIST with a major in Electrical Engineering and sub-major in Bio-and-Brain Engineering. During MS studies, I have been working on various projects related to reinforcement learning and multi-agent systems. After completing my M.S. in February 2027, I plan to pursue a Ph.D. in KAIST EE with <a href="https://acss.kaist.ac.kr/">Prof. SooJean Han</a> (Autonomous Control and Stochastic Systems Research Lab).</p>
-
-          <p>I am broadly interested in research areas including reinforcement learning, stochastic control, and reliable decision-making under uncertainty. Currently, I am looking for various research areas to address uncertainty challenges in the real world.</p>
-
+          {% capture about_content %}{% include content/about.md %}{% endcapture %}
+          {{ about_content | markdownify }}
         </div>
 
         <!-- Education -->
 
         <div class="about-details">
-
           <h3 class="education-title">Education</h3>
-
-          <ul class="profile-education" aria-label="Education and affiliations">
-
-            <li>
-              <strong>Ph.D. </strong><span class="degree-lab">(incoming) KAIST EE</span><br>
-              <span>Prof. SooJean Han, ACSS Lab</span><br>
-              <span style="font-size: 0.7rem;">Feb. 2027 -</span> 
-            </li>
-
-            <li>
-              <strong>M.S. </strong><span class="degree-lab">KAIST AI</span><br>
-              <span>Prof. Sang Wan Lee, BML</span><br>
-              <span style="font-size: 0.7rem;">Feb. 2025 – Feb. 2027</span>
-            </li>
-
-            <li>
-              <strong>B.S.</strong>
-              <span class="degree-lab">KAIST EE and BBE</span><span style="font-size: 0.7rem;"> (sub-major)</span><br>
-              <span style="font-size: 0.7rem;">Feb. 2019 – Feb. 2025</span>
-            </li>
-
-          </ul>
-
+          <div class="profile-education">
+            {% capture education_content %}{% include content/education.md %}{% endcapture %}
+            {{ education_content | markdownify }}
+          </div>
         </div>
 
         <!-- Social links and contact -->
@@ -138,197 +112,40 @@
     <!-- News -->
     <section id="news" class="content-section" aria-labelledby="news-title">
       <h3 id="news-title">News</h3>
-      <p class="news-announcement">
-        <span>I will be joining the ACSS Lab at KAIST as a Ph.D. student under the supervision of Prof. SooJean Han.</span>
-        <time class="news-date" datetime="2027-02">(2027.02)</time>
-      </p>
-      <p class="news-announcement">
-        <span><strong>My first paper</strong>, Rethinking Credit Assignment in Cooperative MARL via Interventional Reward Response, was accepted to <strong class="venue-neurips">NeurIPS 2026</strong>!</span>
-        <time class="news-date" datetime="2026-09">(2026.09)</time>
-      </p>
+      <div class="news-content">
+        {% capture news_content %}{% include content/news.md %}{% endcapture %}
+        {{ news_content | markdownify }}
+      </div>
     </section>
 
 
     <!-- Publications -->
     <section id="publications" class="content-section" aria-labelledby="publications-title">
-
       <h2 id="publications-title">Publications</h2>
-
-      <article class="publication">
-
-        <img class="publication-thumbnail"
-             src="/images/rethinking-credit-assignment-figure-1.png"
-             width="2214"
-             height="1332"
-             alt="Figure 1: Overview of the paper's proposed credit assignment framework">
-
-        <div class="publication-details">
-
-          <h3>
-            <a href="https://openreview.net/forum?id=FOmIe6PtvT">
-              Rethinking Credit Assignment in Cooperative MARL via Interventional Reward Response
-            </a>
-          </h3>
-
-          <p>Chamjin Joo, Myoung Hoon Ha, and Sang Wan Lee</p>
-
-          <p>
-            <span role="img" aria-label="Machine learning">🤖</span>
-            <strong class="venue-neurips">NeurIPS 2026</strong>
-            ·
-            <img class="flag-emoji" src="/images/flag-australia.svg" alt="Australian flag">
-          </p>
-
-        </div>
-
-      </article>
-
+      <div class="publications-content">
+        {% capture publications_content %}{% include content/publications.md %}{% endcapture %}
+        {{ publications_content | markdownify }}
+      </div>
     </section>
 
 
     <!-- Blog Posts -->
-
     <section id="blog" class="content-section" aria-labelledby="blog-title">
-
       <h2 id="blog-title">Blog Posts</h2>
-
-      <div class="blog-grid">
-
-        <article class="blog-card">
-
-          <a href="/blog/reproducing-kernel-hilbert-space/">
-
-            <img src="/images/blog-rkhs.png"
-                 alt="RKHS feature map and kernel diagram from the post">
-
-            <h3>Reproducing Kernel Hilbert Space</h3>
-
-          </a>
-
-        </article>
-
+      <div class="blog-content">
+        {% capture blog_content %}{% include content/blog.md %}{% endcapture %}
+        {{ blog_content | markdownify }}
       </div>
-
     </section>
 
 
     <!-- CV -->
-
     <section id="cv" class="content-section" aria-labelledby="cv-title">
-
       <h2 id="cv-title">CV</h2>
-
-      <!-- Education -->
-
-      <div class="cv-group">
-
-        <h3>Education</h3>
-
-        <div class="cv-entry">
-
-          <div>
-            <h4>Ph.D. in Electrical Engineering <span class="status">Planned</span></h4>
-            <p>
-              KAIST, School of Electrical Engineering | ACSS Lab · Supervisor: Prof. SooJean Han
-            </p>
-          </div>
-          <p class="cv-date">From 2027 (planned)</p>
-
-        </div>
-
-        <div class="cv-entry">
-
-          <div>
-            <h4>M.S.</h4>
-            <p>
-              KAIST, Kim Jaechul Graduate School of AI | Brain x Machine Intelligence Lab · Supervisor: Sang Wan Lee
-            </p>
-          </div>
-
-          <p class="cv-date">Feb. 2025 – Feb. 2027</p>
-
-        </div>
-
-        <div class="cv-entry">
-
-          <div>
-            <h4>B.S. in Electrical Engineering</h4>
-            <p>KAIST, School of Electrical Engineering</p>
-          </div>
-
-          <p class="cv-date">Feb. 2019 – Feb. 2025</p>
-
-        </div>
-
+      <div class="cv-content">
+        {% capture cv_content %}{% include content/cv.md %}{% endcapture %}
+        {{ cv_content | markdownify }}
       </div>
-
-
-      <!-- Research Interests -->
-
-      <div class="cv-group">
-
-        <h3>Research Interests</h3>
-
-        <ul class="compact-list">
-          <li>Reinforcement Learning</li>
-          <li>Stochastic Control</li>
-          <li>Optimization under Uncertainty</li>
-          <li>Safe and Reliable Decision-Making Systems</li>
-          <li>Multi-Agent Reinforcement Learning</li>
-        </ul>
-
-      </div>
-
-
-      <!-- Research Experience -->
-
-      <div class="cv-group">
-
-        <h3>Research Experience</h3>
-
-        <div class="cv-entry">
-
-          <div>
-            <h4>Undergraduate Researcher · KAIST NICA Lab</h4>
-            <p>Studied computer vision methods for calcium imaging analysis.</p>
-          </div>
-
-          <p class="cv-date">Jun. 2023 – Dec. 2023</p>
-
-        </div>
-
-        <div class="cv-entry">
-
-          <div>
-            <h4>Undergraduate Researcher · KAIST Brain x Machine Intelligence Lab</h4>
-            <p>Studied reinforcement learning models based on hippocampal successor representations.</p>
-          </div>
-
-          <p class="cv-date">Feb. 2024 – Aug. 2024</p>
-
-        </div>
-
-      </div>
-
-
-      <!-- Military Service -->
-
-      <div class="cv-group">
-
-        <h3>Military Service</h3>
-
-        <div class="cv-entry">
-
-          <div>
-            <h4>Republic of Korea Army · Sergeant</h4>
-          </div>
-
-          <p class="cv-date">Jul. 2021 – Jan. 2023</p>
-
-        </div>
-
-      </div>
-
     </section>
 
   </main>

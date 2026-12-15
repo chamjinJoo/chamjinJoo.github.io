@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Reproducing Kernel Hilbert Space, a blog post by Chamjin Joo.">
-  <title>Reproducing Kernel Hilbert Space · Chamjin Joo</title>
-  <link rel="stylesheet" href="/style.css?v=news-dates-20261214">
+  <meta name="description" content="{{ page.title | escape }}, a blog post by Chamjin Joo.">
+  <title>{{ page.title | escape }} · Chamjin Joo</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -23,9 +23,10 @@
 
   <main id="main" class="post-layout">
     <a class="post-back" href="/#blog">← All blog posts</a>
-    <h1>Reproducing Kernel Hilbert Space</h1>
-    <p class="post-fallback"><a href="https://learned-bestseller-178.notion.site/ebd//2c24116cf591801fbcdbf9229e50d3da" target="_blank" rel="noopener noreferrer">Open in Notion ↗</a></p>
-    <iframe class="post-frame" src="https://learned-bestseller-178.notion.site/ebd//2c24116cf591801fbcdbf9229e50d3da" title="Reproducing Kernel Hilbert Space on Notion" loading="lazy" allowfullscreen></iframe>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="post-fallback"><a href="{{ page.notion_url | escape }}" target="_blank" rel="noopener noreferrer">Open in Notion ↗</a></p>
+    <iframe class="post-frame" src="{{ page.notion_url | escape }}" title="{{ page.title | escape }} on Notion" loading="lazy" allowfullscreen></iframe>
+    {{ content }}
   </main>
 
   <footer class="site-footer">© Chamjin Joo</footer>

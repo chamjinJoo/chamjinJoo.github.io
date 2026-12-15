@@ -182,6 +182,13 @@ main { min-width: 0; }
   line-height: 1.45;
 }
 
+.profile-summary p {
+  margin: .4rem 0 .3rem;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.45;
+}
+
 .about-intro p {
   line-height: 1.4;
 }
@@ -218,6 +225,27 @@ main { min-width: 0; }
   margin-top: .1rem;
   color: var(--muted);
   font-size: .82rem;
+}
+
+.profile-education {
+  display: block;
+}
+
+.profile-education ul {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 1.5rem;
+  margin: .5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-education li {
+  color: var(--muted);
+}
+
+.profile-education li strong {
+  color: var(--ink);
 }
 
 
@@ -372,6 +400,139 @@ main { min-width: 0; }
   text-align: right;
 }
 
+.news-content ul {
+  margin: .5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-content li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: start;
+  font-size: .9rem;
+}
+
+.news-content li + li {
+  margin-top: .5rem;
+}
+
+.news-content li p {
+  margin: 0;
+}
+
+.news-content li p:last-child {
+  color: var(--muted);
+  white-space: nowrap;
+  text-align: right;
+}
+
+.news-content li p:last-child em {
+  font-style: normal;
+}
+
+.publications-content blockquote {
+  display: grid;
+  grid-template-columns: minmax(220px, 31%) minmax(0, 1fr);
+  gap: .5rem 1.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.publications-content blockquote + blockquote {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.publications-content blockquote > p:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  margin: 0;
+}
+
+.publications-content blockquote > p:first-child img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.publications-content blockquote > h3,
+.publications-content blockquote > p:not(:first-child) {
+  grid-column: 2;
+  margin: 0;
+}
+
+.publications-content blockquote > h3 {
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.publications-content blockquote > h3 a {
+  text-decoration: none;
+}
+
+.publications-content blockquote > h3 a:hover {
+  text-decoration: underline;
+}
+
+.publications-content blockquote > p:not(:first-child) {
+  color: var(--muted);
+}
+
+.publications-content blockquote > p:last-child img {
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -.25em;
+}
+
+.blog-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1.25rem;
+}
+
+.blog-content blockquote {
+  overflow: hidden;
+  width: 100%;
+  max-width: 320px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.blog-content blockquote p,
+.blog-content blockquote h3 {
+  margin: 0;
+}
+
+.blog-content blockquote p img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #fff;
+}
+
+.blog-content blockquote h3 a {
+  display: block;
+  padding: 1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.blog-content blockquote h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 
 /* Blog */
 
@@ -504,6 +665,43 @@ main { min-width: 0; }
   font-weight: 400;
 }
 
+.cv-content > h3 {
+  margin: 2rem 0 .6rem;
+  font: 500 .88rem/1.3 "Roboto Mono", ui-monospace, Consolas, monospace;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.cv-content > h3:first-child {
+  margin-top: 0;
+}
+
+.cv-content > h4 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: .9rem 0 .15rem;
+  font-size: .9rem;
+}
+
+.cv-content > h4 em {
+  margin-left: auto;
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.cv-content > h4 + p {
+  margin: .2rem 0 0;
+}
+
+.cv-content > ul {
+  columns: 2;
+  margin: .5rem 0 0;
+  padding-left: 1.2rem;
+}
+
 .compact-list {
   margin: .35rem 0 0;
   padding-left: 1.4rem;
@@ -573,6 +771,40 @@ main { min-width: 0; }
   .profile-education {
     grid-template-columns: 1fr;
     gap: .85rem;
+  }
+
+  .profile-education ul {
+    grid-template-columns: 1fr;
+    gap: .85rem;
+  }
+
+  .news-content li {
+    grid-template-columns: 1fr;
+    gap: .15rem;
+  }
+
+  .news-content li p:last-child {
+    justify-self: end;
+  }
+
+  .publications-content blockquote {
+    grid-template-columns: 1fr;
+    gap: .75rem;
+  }
+
+  .publications-content blockquote > p:first-child,
+  .publications-content blockquote > h3,
+  .publications-content blockquote > p:not(:first-child) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .publications-content blockquote > p:first-child img {
+    max-width: 480px;
+  }
+
+  .cv-content > ul {
+    columns: 1;
   }
 
   .news-announcement {

@@ -4,16 +4,63 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 import os
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 import webbrowser
 
+import markdown
+
 
 ROOT = Path(__file__).resolve().parent
-WATCH_SUFFIXES = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".svg"}
+WATCH_SUFFIXES = {".html", ".md", ".css", ".js", ".png", ".jpg", ".jpeg", ".svg"}
+INCLUDE_PATTERN = re.compile(
+    r"{%\s*capture\s+(?P<variable>\w+)\s*%}"
+    r"{%\s*include\s+content/(?P<name>[\w-]+)\.md\s*%}"
+    r"{%\s*endcapture\s*%}\s*"
+    r"{{\s*(?P=variable)\s*\|\s*markdownify\s*}}"
+)
+
+
+def render_markdown_includes(page: str) -> str:
+    """Render the small set of Jekyll includes used by the homepage locally."""
+    page = re.sub(r"\A---\r?\n---\r?\n", "", page)
+
+    def replace(match: re.Match[str]) -> str:
+        source = ROOT / "_includes" / "content" / f"{match['name']}.md"
+        return markdown.markdown(
+            source.read_text(encoding="utf-8"),
+            extensions=["extra", "attr_list"],
+        )
+
+    return INCLUDE_PATTERN.sub(replace, page)
+
+
+def render_markdown_page(path: Path) -> str:
+    """Render the Notion post layout used by Markdown detail pages."""
+    source = path.read_text(encoding="utf-8")
+    match = re.match(r"\A---\r?\n(?P<front>.*?)\r?\n---\r?\n?(?P<body>.*)\Z", source, re.S)
+    if not match:
+        return markdown.markdown(source, extensions=["extra", "attr_list"])
+
+    metadata = dict(
+        line.split(":", 1) for line in match["front"].splitlines() if ":" in line
+    )
+    metadata = {key.strip(): value.strip() for key, value in metadata.items()}
+    if metadata.get("layout") != "notion":
+        raise ValueError(f"Unsupported local layout in {path}")
+
+    page = (ROOT / "_layouts" / "notion.html").read_text(encoding="utf-8")
+    for key in ("title", "notion_url"):
+        page = page.replace(f"{{{{ page.{key} | escape }}}}", html.escape(metadata[key], quote=True))
+    return page.replace(
+        "{{ content }}",
+        markdown.markdown(match["body"], extensions=["extra", "attr_list"]),
+    )
 
 
 def version() -> str:
@@ -45,8 +92,8 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
         path = Path(self.translate_path(self.path))
         if path.is_dir():
-            path /= "index.html"
-        if path.is_file() and path.suffix.lower() == ".html":
+            path /= "index.html" if (path / "index.html").exists() else "index.md"
+        if path.is_file() and path.suffix.lower() in {".html", ".md"}:
             script = f"""<script>
 const previewVersion = {json.dumps(version())};
 setInterval(async () => {{
@@ -56,7 +103,12 @@ setInterval(async () => {{
   }} catch (error) {{ /* The preview server may have stopped. */ }}
 }}, 1000);
 </script>"""
-            page = path.read_text(encoding="utf-8").replace("</body>", script + "\n</body>")
+            page = (
+                render_markdown_page(path)
+                if path.suffix.lower() == ".md"
+                else render_markdown_includes(path.read_text(encoding="utf-8"))
+            )
+            page = page.replace("</body>", script + "\n</body>")
             body = page.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")

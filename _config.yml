@@ -1,0 +1,9 @@
+markdown: kramdown
+exclude:
+  - README.md
+  - preview.py
+  - preview.bat
+  - requirements.txt
+  - scripts
+  - talkmap
+  - markdown_generator
