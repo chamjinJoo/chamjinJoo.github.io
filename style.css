@@ -110,6 +110,14 @@ main { min-width: 0; }
   scroll-margin-top: var(--header-offset, 7rem);
 }
 
+/* News, Publications, Blog Posts, CV 카드의 제목 위 여백 */
+#news,
+#publications,
+#blog,
+#cv {
+  padding-top: 1rem;
+}
+
 .content-section + .content-section {
   margin-top: 1.5rem;
 }
@@ -326,11 +334,7 @@ main { min-width: 0; }
   color: #68448b;
 }
 
-/* News: 카드 위 여백, 제목 크기, 소식 글자, 오른쪽 날짜 */
-#news {
-  padding-top: 1rem;
-}
-
+/* News: 제목 크기, 소식 글자, 오른쪽 날짜 */
 #news > h3 {
   margin-top: 0;
   font-size: 1.4rem;
