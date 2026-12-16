@@ -23,7 +23,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--ink);
-  font: 16px/1.65 "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 16px/1.5 "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* 일반 링크의 색상과 키보드 포커스 표시 */
@@ -423,7 +423,7 @@ main { min-width: 0; }
 .publications-content blockquote > h3 a {
   color: #000F;
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 510;
   text-decoration: none;
 }
 

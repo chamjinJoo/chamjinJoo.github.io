@@ -1,9 +1,9 @@
 - **Ph.D.** (incoming) KAIST EE  
-  Prof. SooJean Han, ACSS Lab  
+  Advisor: *Prof. SooJean Han*  
   Feb. 2027 –
 
 - **M.S.** KAIST AI  
-  Prof. Sang Wan Lee, BML  
+  Advisor: *Prof. Sang Wan Lee*  
   Feb. 2025 – Feb. 2027
 
 - **B.S.** KAIST EE and BBE (sub-major)  
