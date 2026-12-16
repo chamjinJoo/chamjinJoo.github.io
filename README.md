@@ -1,6 +1,6 @@
 # 개인 홈페이지 관리 방법
 
-평소에는 `_includes/content/`의 Markdown 파일만 수정하면 됩니다. 페이지 배치와 디자인은 `index.html`과 `style.css`에 있고, GitHub Pages가 Markdown을 읽어 게시합니다. `index.html`은 직접 수정할 필요가 거의 없습니다.
+평소에는 `_includes/content/`의 Markdown 파일을 수정하고, CV는 최상위 폴더의 `cv.pdf`를 교체하면 됩니다. 페이지 배치와 디자인은 `index.html`과 `style.css`에 있고, GitHub Pages가 Markdown을 읽어 게시합니다. `index.html`은 직접 수정할 필요가 거의 없습니다.
 
 | 파일 | 수정할 내용 |
 | --- | --- |
@@ -10,7 +10,7 @@
 | [`news.md`](_includes/content/news.md) | 소식과 날짜 |
 | [`publications.md`](_includes/content/publications.md) | 논문 제목, 링크, 저자, 학회, 그림 |
 | [`blog.md`](_includes/content/blog.md) | 블로그 카드 제목, 링크, 썸네일 |
-| [`cv.md`](_includes/content/cv.md) | CV 전체 |
+| `cv.pdf` (프로젝트 최상위 폴더) | 사이트의 CV 링크로 열리는 PDF |
 
 Markdown에서는 `**굵게**`, `[링크 글자](https://example.com)`, `![이미지 설명](/images/example.png)`, `- 목록 항목`처럼 씁니다. 문단 사이에는 빈 줄을 넣습니다. 학력처럼 한 항목 안에서 줄을 바꾸려면 줄 끝에 공백 두 칸을 넣습니다.
 
@@ -33,6 +33,10 @@ Markdown에서는 `**굵게**`, `[링크 글자](https://example.com)`, `![이�
 1. Notion 글을 웹에 게시하고 임베드 URL을 복사합니다.
 2. `blog/reproducing-kernel-hilbert-space/index.md`를 새 글 주소의 `blog/새-글-주소/index.md`로 복사합니다. `title`과 `notion_url`만 바꿉니다. 본문은 공개된 Notion에서 수정하면 됩니다.
 3. 카드 그림을 `images/`에 저장하고 `blog.md`의 `>` 묶음을 복사해 두 링크, 그림 경로, 제목을 바꿉니다.
+
+## CV 교체
+
+완성한 PDF를 프로젝트 최상위 폴더에 정확히 `cv.pdf`라는 이름으로 저장합니다. commit하고 push하면 홈페이지의 **View CV (PDF)** 링크가 새 파일을 엽니다. 기존 `_includes/content/cv.md`는 참고용으로 남아 있으며 홈페이지에는 표시되지 않습니다.
 
 ## 저장하면서 미리보기
 
