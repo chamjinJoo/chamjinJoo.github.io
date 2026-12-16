@@ -1,0 +1,72 @@
+name: Sync CV from Overleaf
+
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/sync-cv.yml
+      - scripts/sync_cv_from_overleaf.py
+      - scripts/requirements-cv.txt
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: overleaf-cv-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scripts/requirements-cv.txt
+
+      - uses: browser-actions/setup-chrome@v2
+        id: chrome
+
+      - name: Install PDF sync dependencies
+        run: python -m pip install -r scripts/requirements-cv.txt
+
+      - name: Download latest compiled CV
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+          OVERLEAF_VIEW_URL: "https://www.overleaf.com/project/6b21f7d225a09e14d0d04020/share#eb2441c5ca3678fcf61716b65e5a5f98086d3fd9484f350a"
+        run: python scripts/sync_cv_from_overleaf.py
+
+      - name: Check for CV changes
+        id: changes
+        run: |
+          if git diff --quiet -- cv.pdf; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish updated PDF to repository
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cv.pdf
+          git commit -m "Sync CV PDF from Overleaf"
+          git pull --rebase origin master
+          git push origin HEAD:master
+
+      # A GITHUB_TOKEN push does not trigger a branch-based Pages build.
+      - name: Publish updated PDF to GitHub Pages
+        if: steps.changes.outputs.changed == 'true' || github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "/repos/${GITHUB_REPOSITORY}/pages/builds"
