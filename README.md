@@ -36,7 +36,7 @@ Markdown에서는 `**굵게**`, `[링크 글자](https://example.com)`, `![이�
 
 ## CV 수정
 
-별도 [`cv` 저장소](https://github.com/chamjinJoo/cv)의 `main.tex`을 수정하고 `main` 브랜치에 push하면 `.github/workflows/build.yml`이 `main.pdf`를 생성합니다. 홈페이지의 **View CV (PDF)** 링크는 이 PDF를 직접 엽니다. 링크를 바꾸려면 `index.html`의 `id="cv"` 섹션에서 `href`를 수정합니다. 기존 `_includes/content/cv.md`는 참고용이며 홈페이지에는 표시되지 않습니다.
+별도 [`cv` 저장소](https://github.com/chamjinJoo/cv)의 `main.tex`을 수정하고 `main` 브랜치에 push하면 `.github/workflows/build.yml`이 `main.pdf`를 생성하고 GitHub Pages에 게시합니다. 홈페이지의 **View CV (PDF)** 링크는 `https://chamjinjoo.github.io/cv/main.pdf`를 새 탭에서 엽니다. 링크를 바꾸려면 `index.html`의 `id="cv"` 섹션에서 `href`를 수정합니다. 기존 `_includes/content/cv.md`는 참고용이며 홈페이지에는 표시되지 않습니다.
 
 ## 저장하면서 미리보기
 
