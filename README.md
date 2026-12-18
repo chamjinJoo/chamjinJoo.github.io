@@ -6,13 +6,12 @@
 | --- | --- |
 | [`profile.md`](_includes/content/profile.md) | 사진 옆 이름과 현재 소속 |
 | [`about.md`](_includes/content/about.md) | About 소개 문단 |
-| [`education.md`](_includes/content/education.md) | About 아래 학력 |
 | [`news.md`](_includes/content/news.md) | 소식과 날짜 |
 | [`publications.md`](_includes/content/publications.md) | 논문 제목, 링크, 저자, 학회, 그림 |
 | [`blog.md`](_includes/content/blog.md) | 블로그 카드 제목, 링크, 썸네일 |
 | [`cv` 저장소](https://github.com/chamjinJoo/cv) | CV 원본 `main.tex`과 PDF 빌드 작업 |
 
-Markdown에서는 `**굵게**`, `[링크 글자](https://example.com)`, `![이미지 설명](/images/example.png)`, `- 목록 항목`처럼 씁니다. 문단 사이에는 빈 줄을 넣습니다. 학력처럼 한 항목 안에서 줄을 바꾸려면 줄 끝에 공백 두 칸을 넣습니다.
+Markdown에서는 `**굵게**`, `[링크 글자](https://example.com)`, `![이미지 설명](/images/example.png)`, `- 목록 항목`처럼 씁니다. 문단 사이에는 빈 줄을 넣습니다.
 
 ## 소식 추가
 

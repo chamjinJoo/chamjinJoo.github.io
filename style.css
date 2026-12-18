@@ -146,7 +146,7 @@ main { min-width: 0; }
   margin: .5rem 0 0;
 }
 
-/* About: 사진, 소개, 학력, 연락처의 배치 */
+/* About: 사진, 소개, 연락처의 배치 */
 
 .content-section.about-section {
   padding: 0;
@@ -155,7 +155,7 @@ main { min-width: 0; }
   border-radius: 0;
 }
 
-/* 데스크톱에서 프로필은 왼쪽, 소개와 학력은 오른쪽 */
+/* 데스크톱에서 프로필은 왼쪽, 소개는 오른쪽 */
 .about-layout {
   --profile-width: 340px;
   --profile-gap: 2rem;
@@ -168,6 +168,10 @@ main { min-width: 0; }
 .profile-column,
 .about-column {
   min-width: 0;
+}
+
+.about-column #news {
+  margin-top: 1.5rem;
 }
 
 .profile-column {
@@ -190,10 +194,6 @@ main { min-width: 0; }
 
 .profile-summary {
   min-width: 0;
-}
-
-.about-details {
-  margin-top: 1.6rem;
 }
 
 /* 사진 아래 이름과 현재 소속 */
@@ -219,40 +219,6 @@ main { min-width: 0; }
   font-size: 1.125rem;
   line-height: 1.55;
   margin: .6rem 0 0;
-}
-
-/* About 아래 학력 제목과 세 학위 */
-
-.about-details .education-title {
-  margin: 0 0 .65rem;
-  font-family: "Times New Roman", Times, serif;
-  font-size: 1.35rem;
-  font-weight: 600;
-}
-
-/* 학력 전체의 글자 크기와 줄간격 */
-.profile-education {
-  margin: 0;
-  font-size: .975rem;
-  line-height: 1.42;
-}
-
-/* 학위 3개를 나란히 표시 */
-.profile-education ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.profile-education li {
-  color: var(--muted);
-}
-
-.profile-education li strong {
-  color: var(--ink);
 }
 
 /* 이름 아래 소셜 아이콘과 이메일 연락처 */
@@ -536,14 +502,6 @@ main { min-width: 0; }
   font-size: 1.025rem;
 }
 
-/* 두 단 배치에서 학력 칸이 좁아질 때 */
-@media (min-width: 951px) and (max-width: 1100px) {
-  .profile-education ul {
-    grid-template-columns: 1fr;
-    gap: .85rem;
-  }
-}
-
 /* 태블릿: 프로필을 가로로 놓고 소개를 그 아래에 배치 */
 @media (max-width: 950px) {
   .about-layout {
@@ -582,11 +540,6 @@ main { min-width: 0; }
 
   .portrait {
     width: 135px;
-  }
-
-  .profile-education ul {
-    grid-template-columns: 1fr;
-    gap: .85rem;
   }
 
   .news-content li {
