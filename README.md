@@ -10,7 +10,7 @@
 | [`news.md`](_includes/content/news.md) | 소식과 날짜 |
 | [`publications.md`](_includes/content/publications.md) | 논문 제목, 링크, 저자, 학회, 그림 |
 | [`blog.md`](_includes/content/blog.md) | 블로그 카드 제목, 링크, 썸네일 |
-| [`cv.pdf`](cv.pdf) | 홈페이지에서 열리는 CV PDF |
+| [`cv` 저장소](https://github.com/chamjinJoo/cv) | CV 원본 `main.tex`과 PDF 빌드 작업 |
 
 Markdown에서는 `**굵게**`, `[링크 글자](https://example.com)`, `![이미지 설명](/images/example.png)`, `- 목록 항목`처럼 씁니다. 문단 사이에는 빈 줄을 넣습니다. 학력처럼 한 항목 안에서 줄을 바꾸려면 줄 끝에 공백 두 칸을 넣습니다.
 
@@ -36,7 +36,7 @@ Markdown에서는 `**굵게**`, `[링크 글자](https://example.com)`, `![이�
 
 ## CV 수정
 
-홈페이지의 **View CV (PDF)** 링크는 최상위 폴더의 `cv.pdf`를 엽니다. PDF를 직접 교체한 뒤 commit하고 push하면 홈페이지에 반영됩니다. 자동 갱신 설정은 없습니다. 링크를 바꾸려면 `index.html`의 `id="cv"` 섹션에서 `href="/cv.pdf"`를 수정합니다. 기존 `_includes/content/cv.md`는 참고용이며 홈페이지에는 표시되지 않습니다.
+별도 [`cv` 저장소](https://github.com/chamjinJoo/cv)의 `main.tex`을 수정하고 `main` 브랜치에 push하면 `.github/workflows/build.yml`이 `main.pdf`를 생성합니다. 홈페이지의 **View CV (PDF)** 링크는 이 PDF를 직접 엽니다. 링크를 바꾸려면 `index.html`의 `id="cv"` 섹션에서 `href`를 수정합니다. 기존 `_includes/content/cv.md`는 참고용이며 홈페이지에는 표시되지 않습니다.
 
 ## 저장하면서 미리보기
 
