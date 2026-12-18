@@ -9,7 +9,7 @@
   <meta name="description" content="Chamjin Joo — M.S. student at KAIST, planning Ph.D. research at KAIST EE's ACSS Lab.">
   <meta name="google-site-verification" content="nvRP9pCHGiXdmnHtVJ5PV68Zr9kU3MhNdo2ro4ve220" />
   <title>Chamjin Joo</title>
-  <link rel="stylesheet" href="/style.css?v=font-photo-20261218">
+  <link rel="stylesheet" href="/style.css?v=about-layout-20261218">
 </head>
 
 <body>
@@ -35,75 +35,60 @@
     <section id="about" class="content-section about-section" aria-labelledby="about-title">
 
       <div class="about-layout">
+        <div class="profile-column">
+          <img class="portrait" src="/images/profile.png" alt="Portrait of Chamjin Joo">
 
-        <img class="portrait" src="/images/profile.png" alt="Portrait of Chamjin Joo">
+          <div class="profile-info">
+            <div class="profile-summary" aria-label="Current affiliation">
+              {% capture profile_content %}{% include content/profile.md %}{% endcapture %}
+              {{ profile_content | markdownify }}
+            </div>
 
-        <!-- Profile summary -->
+            <div class="profile-social" role="group" aria-label="Academic and social profiles">
+              <a href="https://scholar.google.com/citations?user=m_i-MUYAAAAJ&amp;hl=en"
+                 aria-label="Google Scholar"
+                 title="Google Scholar">
+                <img src="/images/icons/google-scholar.svg" alt="">
+              </a>
+              <a href="https://github.com/chamjinJoo"
+                 aria-label="GitHub"
+                 title="GitHub">
+                <img src="/images/icons/github.svg" alt="">
+              </a>
+              <a href="https://www.linkedin.com/in/chamjinjoo"
+                 aria-label="LinkedIn"
+                 title="LinkedIn">
+                <img src="/images/icons/linkedin.svg" alt="">
+              </a>
+            </div>
 
-        <div class="profile-summary" aria-label="Current affiliation">
-          {% capture profile_content %}{% include content/profile.md %}{% endcapture %}
-          {{ profile_content | markdownify }}
-        </div>
-
-        <!-- Introduction -->
-
-        <div class="about-intro">
-          <h2 id="about-title">About</h2>
-          {% capture about_content %}{% include content/about.md %}{% endcapture %}
-          {{ about_content | markdownify }}
-        </div>
-
-        <!-- Education -->
-
-        <div class="about-details">
-          <h3 class="education-title">Education</h3>
-          <div class="profile-education">
-            {% capture education_content %}{% include content/education.md %}{% endcapture %}
-            {{ education_content | markdownify }}
+            <div class="profile-contact">
+              <h3 class="contact-title">Contact</h3>
+              <a class="contact-link"
+                 href="mailto:chamjin.joo@kaist.ac.kr"
+                 aria-label="Email chamjin.joo@kaist.ac.kr">
+                <img src="/images/icons/email.svg" alt="">
+                <span>chamjin.joo@kaist.ac.kr</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        <!-- Social links and contact -->
-
-        <div class="profile-links">
-
-          <div class="profile-social" role="group" aria-label="Academic and social profiles">
-
-            <a href="https://scholar.google.com/citations?user=m_i-MUYAAAAJ&amp;hl=en"
-               aria-label="Google Scholar"
-               title="Google Scholar">
-              <img src="/images/icons/google-scholar.svg" alt="">
-            </a>
-
-            <a href="https://github.com/chamjinJoo"
-               aria-label="GitHub"
-               title="GitHub">
-              <img src="/images/icons/github.svg" alt="">
-            </a>
-
-            <a href="https://www.linkedin.com/in/chamjinjoo"
-               aria-label="LinkedIn"
-               title="LinkedIn">
-              <img src="/images/icons/linkedin.svg" alt="">
-            </a>
-
+        <div class="about-column">
+          <div class="about-intro">
+            <h2 id="about-title">About</h2>
+            {% capture about_content %}{% include content/about.md %}{% endcapture %}
+            {{ about_content | markdownify }}
           </div>
 
-          <div class="profile-contact">
-
-            <h3 class="contact-title">Contact</h3>
-
-            <a class="contact-link"
-               href="mailto:chamjin.joo@kaist.ac.kr"
-               aria-label="Email chamjin.joo@kaist.ac.kr">
-              <img src="/images/icons/email.svg" alt="">
-              <span>chamjin.joo@kaist.ac.kr</span>
-            </a>
-
+          <div class="about-details">
+            <h3 class="education-title">Education</h3>
+            <div class="profile-education">
+              {% capture education_content %}{% include content/education.md %}{% endcapture %}
+              {{ education_content | markdownify }}
+            </div>
           </div>
-
         </div>
-
       </div>
 
     </section>
