@@ -18,12 +18,12 @@
 /* 메뉴에서 섹션으로 이동할 때 부드럽게 스크롤 */
 html { scroll-behavior: smooth; }
 
-/* 페이지 전체의 기본 글꼴과 크기(16px), 줄간격(1.65) */
+/* 페이지 전체의 기본 글꼴과 크기(18px), 줄간격(1.5) */
 body {
   margin: 0;
   background: var(--background);
   color: var(--ink);
-  font: 16px/1.5 "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 18px/1.5 "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* 일반 링크의 색상과 키보드 포커스 표시 */
@@ -72,7 +72,7 @@ nav {
 nav a {
   color: var(--ink);
   font-family: "Times New Roman", Times, serif;
-  font-size: 1.08rem;
+  font-size: 1.205rem;
   text-decoration: none;
   padding: .3rem .65rem;
   border-radius: 6px;
@@ -125,7 +125,7 @@ main { min-width: 0; }
 /* About, Publications, Blog Posts, CV의 큰 제목 크기 */
 .content-section h2 {
   margin: 0 0 1rem;
-  font-size: 1.6rem;
+  font-size: 1.725rem;
   line-height: 1.3;
 }
 
@@ -139,7 +139,7 @@ main { min-width: 0; }
 /* 작은 제목의 기본 크기; News 크기는 아래에서 별도 지정 */
 .content-section h3 {
   margin: 1.5rem 0 .35rem;
-  font-size: 1.05rem;
+  font-size: 1.175rem;
 }
 
 .content-section p {
@@ -157,7 +157,7 @@ main { min-width: 0; }
 
 /* 데스크톱에서 사진/이름은 왼쪽, 소개/학력은 오른쪽 */
 .about-layout {
-  --profile-width: 270px;
+  --profile-width: 405px;
   --profile-gap: 2rem;
 
   display: grid;
@@ -197,7 +197,7 @@ main { min-width: 0; }
 
 /* 사진 아래 이름과 현재 소속 */
 .profile-summary h1 {
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   line-height: 1.25;
   margin: 0 0 .2rem;
 }
@@ -205,7 +205,7 @@ main { min-width: 0; }
 .profile-summary p {
   margin: .4rem 0 .3rem;
   color: var(--muted);
-  font-size: .95rem;
+  font-size: 1.075rem;
   line-height: 1.45;
 }
 
@@ -223,7 +223,7 @@ main { min-width: 0; }
 /* 학력 전체의 글자 크기와 줄간격 */
 .profile-education {
   margin: .5rem 0 0;
-  font-size: .85rem;
+  font-size: .975rem;
   line-height: 1.3;
 }
 
@@ -308,7 +308,7 @@ main { min-width: 0; }
   padding: .25rem 0;
   min-width: 0;
   max-width: 100%;
-  font-size: .95rem;
+  font-size: 1.075rem;
   text-decoration: none;
 }
 
@@ -337,7 +337,7 @@ main { min-width: 0; }
 /* News: 제목 크기, 소식 글자, 오른쪽 날짜 */
 #news > h3 {
   margin-top: 0;
-  font-size: 1.4rem;
+  font-size: 1.525rem;
 }
 
 .news-content ul {
@@ -352,7 +352,7 @@ main { min-width: 0; }
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 1rem;
   align-items: start;
-  font-size: .9rem;
+  font-size: 1.025rem;
 }
 
 .news-content li + li {
@@ -415,14 +415,14 @@ main { min-width: 0; }
 
 /* h3 = 논문 제목의 줄간격 */
 .publications-content blockquote > h3 {
-  font-size: 1.12rem;
+  font-size: 1.245rem;
   line-height: 1.45;
 }
 
 /* 논문 제목 링크의 색상, 크기, 굵기 */
 .publications-content blockquote > h3 a {
   color: #000F;
-  font-size: 1.05rem;
+  font-size: 1.175rem;
   font-weight: 510;
   text-decoration: none;
 }
@@ -497,7 +497,7 @@ main { min-width: 0; }
 
 .post-layout h1 {
   margin: 0 0 1rem;
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.625rem, calc(3vw + 2px), 2.125rem);
   line-height: 1.3;
 }
 
@@ -520,7 +520,7 @@ main { min-width: 0; }
 .post-fallback {
   margin: 0 0 .75rem;
   color: var(--muted);
-  font-size: .9rem;
+  font-size: 1.025rem;
 }
 
 /* 페이지 하단 저작권 표시 */
@@ -530,7 +530,15 @@ main { min-width: 0; }
   margin: 2.5rem auto;
   padding: 0 1.5rem;
   color: var(--muted);
-  font-size: .9rem;
+  font-size: 1.025rem;
+}
+
+/* 사진이 넓은 화면: 학력 세 칸이 좁아지면 한 열로 배치 */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .profile-education ul {
+    grid-template-columns: 1fr;
+    gap: .85rem;
+  }
 }
 
 /* 좁은 화면: About을 세로로 배치하고 논문/뉴스/CV를 한 열로 표시 */
@@ -542,7 +550,7 @@ main { min-width: 0; }
   }
 
   .about-layout {
-    grid-template-columns: 110px minmax(0, 1fr);
+    grid-template-columns: 160px minmax(0, 1fr);
     grid-template-areas:
       "portrait summary"
       "links links"
@@ -553,7 +561,7 @@ main { min-width: 0; }
   }
 
   .portrait {
-    width: 100px;
+    width: 150px;
   }
 
   .profile-links {
@@ -572,7 +580,7 @@ main { min-width: 0; }
   }
 
   .contact-link {
-    font-size: .85rem;
+    font-size: .975rem;
   }
 
   .profile-education ul {
@@ -618,16 +626,23 @@ main { min-width: 0; }
   }
 }
 
-/* 매우 좁은 화면: 사진과 이름 영역을 조금 더 축소 */
-@media (max-width: 380px) {
+/* 휴대전화 화면: 사진과 이름을 세로로 놓아 줄바꿈 공간 확보 */
+@media (max-width: 480px) {
 
   .about-layout {
-    grid-template-columns: 90px minmax(0, 1fr);
-    column-gap: .75rem;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "portrait"
+      "summary"
+      "links"
+      "intro"
+      "details";
   }
+}
 
+@media (max-width: 380px) {
   .portrait {
-    width: 90px;
+    width: 135px;
   }
 }
 
