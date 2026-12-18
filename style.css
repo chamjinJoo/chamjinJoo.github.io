@@ -175,18 +175,20 @@ main { min-width: 0; }
 .about-column #news {
   grid-area: news;
   margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .profile-info {
   grid-area: profile;
   min-width: 0;
+  align-self: start;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: .7rem;
-  padding: 1rem;
-  background: #edf1f6;
-  border-radius: 10px;
+  justify-content: flex-start;
+  gap: .5rem;
 }
 
 /* 프로필 사진: 원본 비율 유지 */
@@ -216,13 +218,10 @@ main { min-width: 0; }
   line-height: 1.45;
 }
 
-/* About 카드의 회색 배경과 본문 간격 */
+/* About 본문 영역 */
 .about-intro {
   grid-area: intro;
   min-width: 0;
-  padding: 1rem;
-  background: #edf1f6;
-  border-radius: 10px;
 }
 
 /* About 소개 문단의 글자 크기와 줄간격 */
@@ -320,12 +319,13 @@ main { min-width: 0; }
 
 /* News: 제목 크기, 소식 글자, 오른쪽 날짜 */
 #news > h3 {
-  margin-top: 0;
+  margin: 0 0 .35rem;
   font-size: 1.525rem;
+  line-height: 1.2;
 }
 
 .news-content ul {
-  margin: .5rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -337,10 +337,11 @@ main { min-width: 0; }
   gap: 1rem;
   align-items: start;
   font-size: 1.025rem;
+  line-height: 1.45;
 }
 
 .news-content li + li {
-  margin-top: .5rem;
+  margin-top: .35rem;
 }
 
 .news-content li p {
