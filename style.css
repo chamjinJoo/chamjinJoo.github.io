@@ -155,37 +155,43 @@ main { min-width: 0; }
   border-radius: 0;
 }
 
-/* 데스크톱에서 프로필은 왼쪽, 소개는 오른쪽 */
+/* 데스크톱 상단의 사진·About·프로필·News 2×2 배치 */
 .about-layout {
-  --profile-width: 340px;
+  --profile-width: 320px;
   --profile-gap: 2rem;
   display: grid;
   grid-template-columns: var(--profile-width) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--profile-gap);
+  grid-template-areas:
+    "portrait intro"
+    "profile news";
+  gap: 1.25rem var(--profile-gap);
 }
 
 .profile-column,
 .about-column {
-  min-width: 0;
+  display: contents;
 }
 
 .about-column #news {
-  margin-top: 1.5rem;
-}
-
-.profile-column {
-  display: flex;
-  flex-direction: column;
+  grid-area: news;
+  margin: 0;
 }
 
 .profile-info {
+  grid-area: profile;
   min-width: 0;
-  margin-top: .9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .7rem;
+  padding: 1rem;
+  background: #edf1f6;
+  border-radius: 10px;
 }
 
 /* 프로필 사진: 원본 비율 유지 */
 .portrait {
+  grid-area: portrait;
   display: block;
   width: 100%;
   height: auto;
@@ -210,6 +216,15 @@ main { min-width: 0; }
   line-height: 1.45;
 }
 
+/* About 카드의 회색 배경과 본문 간격 */
+.about-intro {
+  grid-area: intro;
+  min-width: 0;
+  padding: 1rem;
+  background: #edf1f6;
+  border-radius: 10px;
+}
+
 /* About 소개 문단의 글자 크기와 줄간격 */
 .about-intro h2 {
   margin-bottom: .65rem;
@@ -227,7 +242,7 @@ main { min-width: 0; }
   display: flex;
   align-items: center;
   gap: .2rem;
-  margin-top: .9rem;
+  margin: 0;
 }
 
 /* Google Scholar, GitHub, LinkedIn 아이콘 버튼 크기 */
@@ -258,7 +273,7 @@ main { min-width: 0; }
   align-items: center;
   flex-wrap: wrap;
   gap: .5rem;
-  margin-top: .7rem;
+  margin: 0;
   min-width: 0;
   max-width: 100%;
 }
@@ -502,26 +517,19 @@ main { min-width: 0; }
   font-size: 1.025rem;
 }
 
-/* 태블릿: 프로필을 가로로 놓고 소개를 그 아래에 배치 */
-@media (max-width: 950px) {
+/* 중간 화면: 사진과 프로필을 위에, About과 News를 아래에 배치 */
+@media (max-width: 1250px) {
   .about-layout {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-
-  .profile-column {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: start;
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas:
+      "portrait profile"
+      "intro intro"
+      "news news";
+    gap: 1.25rem 1.5rem;
   }
 
   .portrait {
-    width: 240px;
-  }
-
-  .profile-info {
-    margin-top: 0;
+    width: 280px;
   }
 }
 
@@ -533,9 +541,9 @@ main { min-width: 0; }
     margin-top: 1.25rem;
   }
 
-  .profile-column {
+  .about-layout {
     grid-template-columns: 135px minmax(0, 1fr);
-    gap: 1rem;
+    column-gap: 1rem;
   }
 
   .portrait {
@@ -580,11 +588,16 @@ main { min-width: 0; }
   }
 }
 
-/* 휴대전화 화면: 사진과 이름을 세로로 놓아 줄바꿈 공간 확보 */
+/* 휴대전화 화면: 네 블록을 한 열로 배치 */
 @media (max-width: 480px) {
-  .profile-column {
+  .about-layout {
     grid-template-columns: 1fr;
-    gap: .9rem;
+    grid-template-areas:
+      "portrait"
+      "profile"
+      "intro"
+      "news";
+    gap: 1rem;
   }
 }
 
