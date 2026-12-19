@@ -4,7 +4,7 @@
 
 | 파일 | 수정할 내용 |
 | --- | --- |
-| [`profile.md`](_includes/content/profile.md) | 사진 옆 이름과 현재 소속 |
+| [`profile.md`](_includes/content/profile.md) | About 제목의 이름과 현재 소속 |
 | [`about.md`](_includes/content/about.md) | About 소개 문단 |
 | [`news.md`](_includes/content/news.md) | 소식과 날짜 |
 | [`publications.md`](_includes/content/publications.md) | 논문 제목, 링크, 저자, 학회, 그림 |
@@ -12,6 +12,8 @@
 | [`cv` 저장소](https://github.com/chamjinJoo/cv) | CV 원본 `main.tex`과 PDF 빌드 작업 |
 
 Markdown에서는 `**굵게**`, `[링크 글자](https://example.com)`, `![이미지 설명](/images/example.png)`, `- 목록 항목`처럼 씁니다. 문단 사이에는 빈 줄을 넣습니다.
+
+`profile.md`에서 이름 뒤의 `{: #about-title }`는 About 메뉴가 제목을 가리키는 데 필요하므로 그대로 둡니다.
 
 ## 소식 추가
 

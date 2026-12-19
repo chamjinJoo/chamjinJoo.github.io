@@ -9,7 +9,7 @@
   <meta name="description" content="Chamjin Joo — M.S. student at KAIST, planning Ph.D. research at KAIST EE's ACSS Lab.">
   <meta name="google-site-verification" content="nvRP9pCHGiXdmnHtVJ5PV68Zr9kU3MhNdo2ro4ve220" />
   <title>Chamjin Joo</title>
-  <link rel="stylesheet" href="/style.css?v=about-flat-20261218">
+  <link rel="stylesheet" href="/style.css?v=round-profile-20261219">
 </head>
 
 <body>
@@ -39,11 +39,6 @@
           <img class="portrait" src="/images/profile.png" alt="Portrait of Chamjin Joo">
 
           <div class="profile-info">
-            <div class="profile-summary" aria-label="Current affiliation">
-              {% capture profile_content %}{% include content/profile.md %}{% endcapture %}
-              {{ profile_content | markdownify }}
-            </div>
-
             <div class="profile-social" role="group" aria-label="Academic and social profiles">
               <a href="https://scholar.google.com/citations?user=m_i-MUYAAAAJ&amp;hl=en"
                  aria-label="Google Scholar"
@@ -63,7 +58,6 @@
             </div>
 
             <div class="profile-contact">
-              <h3 class="contact-title">Contact</h3>
               <a class="contact-link"
                  href="mailto:chamjin.joo@kaist.ac.kr"
                  aria-label="Email chamjin.joo@kaist.ac.kr">
@@ -74,24 +68,23 @@
           </div>
         </div>
 
-        <div class="about-column">
-          <div class="about-intro">
-            <h2 id="about-title">About</h2>
-            {% capture about_content %}{% include content/about.md %}{% endcapture %}
-            {{ about_content | markdownify }}
-          </div>
-
-          <!-- News sits below About, beside the profile -->
-          <section id="news" class="content-section" aria-labelledby="news-title">
-            <h3 id="news-title">News</h3>
-            <div class="news-content">
-              {% capture news_content %}{% include content/news.md %}{% endcapture %}
-              {{ news_content | markdownify }}
-            </div>
-          </section>
+        <div class="about-intro">
+          {% capture profile_content %}{% include content/profile.md %}{% endcapture %}
+          {{ profile_content | markdownify }}
+          {% capture about_content %}{% include content/about.md %}{% endcapture %}
+          {{ about_content | markdownify }}
         </div>
       </div>
 
+    </section>
+
+    <!-- News -->
+    <section id="news" class="content-section" aria-labelledby="news-title">
+      <h3 id="news-title">News</h3>
+      <div class="news-content">
+        {% capture news_content %}{% include content/news.md %}{% endcapture %}
+        {{ news_content | markdownify }}
+      </div>
     </section>
 
     <!-- Publications -->
@@ -132,7 +125,7 @@
 
   <script>
 
-    const sections = [...document.querySelectorAll('main section[id]')];
+    const sections = [...document.querySelectorAll('main > section[id]')];
     const links = [...document.querySelectorAll('nav a[href^="#"]')];
     const header = document.querySelector('.site-header');
 

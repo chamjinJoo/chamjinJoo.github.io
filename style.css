@@ -155,80 +155,71 @@ main { min-width: 0; }
   border-radius: 0;
 }
 
-/* 데스크톱 상단의 사진·About·프로필·News 2×2 배치 */
+/* 데스크톱 상단: 왼쪽 프로필, 오른쪽 About */
 .about-layout {
   --profile-width: 320px;
   --profile-gap: 2rem;
   display: grid;
   grid-template-columns: var(--profile-width) minmax(0, 1fr);
-  grid-template-areas:
-    "portrait intro"
-    "profile news";
-  gap: 1.25rem var(--profile-gap);
+  align-items: start;
+  gap: var(--profile-gap);
 }
 
-.profile-column,
-.about-column {
-  display: contents;
+.profile-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.about-column #news {
-  grid-area: news;
-  margin: 0;
-  padding: 0;
-  background: transparent;
+/* News는 About 아래의 독립된 카드로 표시 */
+#news {
   border: 0;
-  border-radius: 0;
 }
 
 .profile-info {
-  grid-area: profile;
+  width: 100%;
   min-width: 0;
-  align-self: start;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  align-items: center;
   gap: .5rem;
+  margin-top: 1rem;
+  text-align: center;
 }
 
-/* 프로필 사진: 원본 비율 유지 */
+/* 프로필 사진: 중앙을 기준으로 원형 표시 */
 .portrait {
-  grid-area: portrait;
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
 }
 
-.profile-summary {
+/* About 제목에 이름과 소속을 표시 */
+.about-intro {
   min-width: 0;
 }
 
-/* 사진 아래 이름과 현재 소속 */
-.profile-summary h1 {
-  font-size: 1.625rem;
+.about-intro h1 {
+  margin: 0 0 .25rem;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.9rem;
   line-height: 1.2;
-  margin: 0 0 .3rem;
+  font-weight: 550;
 }
 
-.profile-summary p {
-  margin: 0;
+.about-intro h1 + p {
+  margin: 0 0 1.1rem;
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.45;
 }
 
-/* About 본문 영역 */
-.about-intro {
-  grid-area: intro;
-  min-width: 0;
-}
-
-/* About 소개 문단의 글자 크기와 줄간격 */
-.about-intro h2 {
-  margin-bottom: .65rem;
-}
-
+/* 소개 문단의 글자 크기와 줄간격 */
 .about-intro p {
   font-size: 1.125rem;
   line-height: 1.55;
@@ -240,6 +231,7 @@ main { min-width: 0; }
 .profile-social {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: .2rem;
   margin: 0;
 }
@@ -266,21 +258,16 @@ main { min-width: 0; }
   background: #e7eef8;
 }
 
-/* Contact 제목과 이메일 주소를 한 줄에 배치 */
+/* 이메일 아이콘과 주소를 사진 아래 가운데 배치 */
 .profile-contact {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: .5rem;
   margin: 0;
   min-width: 0;
   max-width: 100%;
-}
-
-.profile-contact .contact-title {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.3;
 }
 
 /* 이메일 링크의 간격과 글자 크기 */
@@ -518,15 +505,10 @@ main { min-width: 0; }
   font-size: 1.025rem;
 }
 
-/* 중간 화면: 사진과 프로필을 위에, About과 News를 아래에 배치 */
+/* 중간 화면: 왼쪽 프로필 폭을 줄임 */
 @media (max-width: 1250px) {
   .about-layout {
     grid-template-columns: 280px minmax(0, 1fr);
-    grid-template-areas:
-      "portrait profile"
-      "intro intro"
-      "news news";
-    gap: 1.25rem 1.5rem;
   }
 
   .portrait {
@@ -534,17 +516,20 @@ main { min-width: 0; }
   }
 }
 
-/* 좁은 화면: About을 세로로 배치하고 논문/뉴스/CV를 한 열로 표시 */
+/* 태블릿: 프로필과 About을 한 열로 배치 */
+@media (max-width: 950px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* 좁은 화면: 논문/뉴스/CV를 한 열로 표시 */
 
 @media (max-width: 760px) {
 
   .page-layout {
     margin-top: 1.25rem;
-  }
-
-  .about-layout {
-    grid-template-columns: 135px minmax(0, 1fr);
-    column-gap: 1rem;
   }
 
   .portrait {
@@ -586,19 +571,6 @@ main { min-width: 0; }
 
   .post-frame {
     min-height: 480px;
-  }
-}
-
-/* 휴대전화 화면: 네 블록을 한 열로 배치 */
-@media (max-width: 480px) {
-  .about-layout {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "portrait"
-      "profile"
-      "intro"
-      "news";
-    gap: 1rem;
   }
 }
 
