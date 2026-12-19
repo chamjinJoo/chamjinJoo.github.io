@@ -191,7 +191,7 @@ main { min-width: 0; }
 /* 프로필 사진: 중앙을 기준으로 원형 표시 */
 .portrait {
   display: block;
-  width: 100%;
+  width: min(100%, 260px);
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
@@ -509,10 +509,6 @@ main { min-width: 0; }
 @media (max-width: 1250px) {
   .about-layout {
     grid-template-columns: 280px minmax(0, 1fr);
-  }
-
-  .portrait {
-    width: 280px;
   }
 }
 
