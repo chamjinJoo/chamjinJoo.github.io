@@ -1,3 +1,5 @@
+> [![Brownian motion sample paths](/images/blog-brownian.png)](/blog/brownian-motion-ito/)
+>
 > ### [Brownian Motion and Ito Calculus](/blog/brownian-motion-ito/)
 
 <!-- Separate blog cards -->
