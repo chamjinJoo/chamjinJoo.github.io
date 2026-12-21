@@ -27,15 +27,15 @@ if the two functions are "close" in the space's metric, their values at any give
 
 *RKHS*에서 *Hilbert space* $\mathcal H$의 원소들은 함수이다.
 
-$\mathcal H$에 속한 함수 $f$ $(\mathcal X\rightarrow \R)$를 넣으면 $x\in 정의역$ 에서의 값을 반환해주는 evaluation function  $L_x$이 있다고 하면 다음을 만족,
+$\mathcal H$에 속한 함수 $f$ $(\mathcal X\rightarrow \mathbb{R})$를 넣으면 $x\in 정의역$ 에서의 값을 반환해주는 evaluation function  $L_x$이 있다고 하면 다음을 만족,
 
 $$
 L_x(f)=f(x)=\langle f,K_x \rangle_{\mathcal H} \text{ for all } f\in\mathcal H.
 $$
 
-⇒ “$L_x$에 input $f$를 넣는 것” = “함수 $f$에 $x$를 대입” = “$f$를 Hibert space내의 한 원소 $K_x \ (\mathcal X\rightarrow \R)$와 내적”
+⇒ “$L_x$에 input $f$를 넣는 것” = “함수 $f$에 $x$를 대입” = “$f$를 Hilbert space내의 한 원소 $K_x \ (\mathcal X\rightarrow \mathbb{R})$와 내적”
 
-⇒ <u>***Reproducing Property***</u>
+⇒ ***Reproducing Property***
 
 그렇다면 이 *reproducing kernel* $K_x$는 무엇일까.
 for any two element $x,y \in \mathcal X$ (note: we can rewrite the pair as $x_1, x_2$) , reproducing property로 정의된 두 kernel $K_x,K_y \in \mathcal H$  satisfy
@@ -52,7 +52,7 @@ $$
 
 inner product는 symmetric하므로 $\langle K_y,K_x \rangle_{\mathcal H} = \langle K_x,K_y \rangle_{\mathcal H}$
 
-⇒ Define <u>***reproducing kernel***</u>  $K:\mathcal X \times\mathcal X \rightarrow \R$ as
+⇒ Define ***reproducing kernel*** $K:\mathcal X \times\mathcal X \rightarrow \mathbb{R}$ as
 
 $$
 K(x,y)=\langle K_x,K_y\rangle_{\mathcal H}=\langle K_y,K_x\rangle_{\mathcal H}=K(y,x)
@@ -61,9 +61,9 @@ $$
 Reproducing kernel $K$은 symmetric, positive-definite하고, $\mathcal X$의 두 원소 $x,y$를 받아 실수값을 반환하는 함수이다. 또한 $K$는 고유한 ***reproducing kernel Hilbert space***를 정의
 
 Note: Gaussian RBF $\exp({-\displaystyle\frac{(x_0-x)^2}{2}})$의 RKHS는
- $\mathcal H=\{f:\R\rightarrow \R \mid f(x)=\sum^\infin_{n=0}a_n\frac{x^n}{ \sqrt {n!}}e^{-\frac{x^2}{2}}, \sum^\infin_{n=0}|a_n|^2\leq\infin\}$
+ $\mathcal H=\{f:\mathbb{R}\rightarrow \mathbb{R} \mid f(x)=\sum^\infty_{n=0}a_n\frac{x^n}{ \sqrt {n!}}e^{-\frac{x^2}{2}}, \sum^\infty_{n=0}|a_n|^2\leq\infty\}$
 
-$\langle f,g \rangle = \langle\sum^\infin_{n=0}a_n\frac{x^n}{ \sqrt {n!}}e^{-\frac{x^2}{2}} , \sum^\infin_{n=0}b_n\frac{x^n}{ \sqrt {n!}}e^{-\frac{x^2}{2}}\rangle=\sum^\infin_{n=0}a_nb_n$
+$\langle f,g \rangle = \langle\sum^\infty_{n=0}a_n\frac{x^n}{ \sqrt {n!}}e^{-\frac{x^2}{2}} , \sum^\infty_{n=0}b_n\frac{x^n}{ \sqrt {n!}}e^{-\frac{x^2}{2}}\rangle=\sum^\infty_{n=0}a_nb_n$
 
 ⇒ Gaussian Kernel을 다루는 것은 function in infinite-dimensional space를 다루는 것과 같음.
 
