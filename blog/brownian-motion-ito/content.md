@@ -110,8 +110,6 @@ $$
 \boxed{\operatorname{Cov}(W(t),W(s))=\min(s,t).}
 $$
 
-**Key point:** Independent increments는 $W(s)$와 $W(t)$가 서로 독립이라는 뜻이 아니다. $W(t)$에는 과거의 누적 noise $W(s)$가 포함되어 있다.
-
 ### 3.2 Equality in Distribution vs. Pathwise Equality
 
 Stationary increments로부터 다음 distributional equality가 성립한다.
@@ -121,8 +119,6 @@ $$
 $$
 
 두 변수의 분포는 모두 $\mathcal N(0,t-s)$로 같지만, 같은 sample path 위에서 값까지 같다는(pathwise equality) 뜻은 아니다.
-
-예를 들어 $W(2)-W(1)$과 $W(1)$은 서로 독립이고 동일한 분포를 갖지만, almost surely 서로 다른 값을 취한다.
 
 ---
 
@@ -227,7 +223,7 @@ $$
 
 Drift는 $O(\Delta t)$, stochastic increment는 $O(\sqrt{\Delta t})$이다. 바로 이 scaling의 차이가 stochastic dynamics와 control problem의 출발점이 된다.
 
-**Control perspective:** $u(t)=\pi(t,x(t))$에서 policy $\pi$가 deterministic하더라도 state $x(t)$가 stochastic하면 control $u(t)$도 stochastic하다. 이때 $u(t)$는 미래 noise에 의존하지 않아야 한다(non-anticipating). $\sigma$가 state에 의존하면 일반적으로 multiplicative noise가 되며, 이때 state가 반드시 Gaussian인 것은 아니다.
+**Control perspective:** $u(t)=\pi(t,x(t))$에서 policy $\pi$가 deterministic하더라도 state $x(t)$가 stochastic하면 control $u(t)$도 stochastic하다. 이때 $u(t)$는 미래 noise에 의존하지 않아야 한다(non-anticipating). $\sigma$가 state에 의존하면 일반적으로 multiplicative noise가 된다.
 
 ---
 
@@ -368,9 +364,9 @@ $$
 
 ### 7.1 Itô Formula
 
-Itô formula는 $V(t,x(t))$에 대한 stochastic chain rule이다. $V(t,x)$는 시간과 현재 state의 함수이며, 시간에 대해 once, state에 대해 twice continuously differentiable하다고 가정한다($C^{1,2}$).
+Itô formula는 $V(t,x(t))$에 대한 stochastic chain rule이다. $V(t,x)\in C^{(1,2)}$.
 
-Scalar SDE $dx(t)=f(t,x(t))dt+\sigma(t,x(t))dW(t)$에서
+From scalar SDE $dx(t)=f(t,x(t))dt+\sigma(t,x(t))dW(t)$,
 
 $$
 \boxed{
@@ -620,3 +616,7 @@ $$
 이것이 deterministic time에 대한 Dynkin's formula다. Spatial generator $\mathcal L$에는 $\partial_t V$가 없으므로, 여기서는 $\mathcal A=\partial_t+\mathcal L$로 표기한다.
 
 **Connection to stochastic control:** Generator는 value function의 time evolution과 drift·diffusion 효과를 함께 나타낸다. 따라서 HJB equation에 $\tfrac12\operatorname{tr}(\sigma\sigma^\top\nabla_x^2V)$ 항이 등장한다. 종료 시점을 stopping time으로 바꾸려면 optional stopping theorem과 integrability 조건을 확인해야 한다.
+
+---
+
+Source: Prof. Soojean Han, *EE837: Special Topics in Signal and Processing <Stochastic Control>* (KAIST, 2025).
