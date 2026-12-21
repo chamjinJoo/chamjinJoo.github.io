@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ page.title | escape }}, a blog post by Chamjin Joo.">
   <title>{{ page.title | escape }} · Chamjin Joo</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=blog-markdown-20261221">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: {'[+]': [['$', '$']]} }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -23,10 +29,10 @@
 
   <main id="main" class="post-layout">
     <a class="post-back" href="/#blog">← All blog posts</a>
-    <h1>{{ page.title | escape }}</h1>
-    <p class="post-fallback"><a href="{{ page.notion_url | escape }}" target="_blank" rel="noopener noreferrer">Open in Notion ↗</a></p>
-    <iframe class="post-frame" src="{{ page.notion_url | escape }}" title="{{ page.title | escape }} on Notion" loading="lazy" allowfullscreen></iframe>
-    {{ content }}
+    <article class="post-body">
+      {{ content }}
+    </article>
+    <p class="post-source"><a href="{{ page.notion_url | escape }}" target="_blank" rel="noopener noreferrer">Original on Notion ↗</a></p>
   </main>
 
   <footer class="site-footer">© Chamjin Joo</footer>

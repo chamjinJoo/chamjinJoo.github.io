@@ -9,6 +9,7 @@
 | [`news.md`](_includes/content/news.md) | 소식과 날짜 |
 | [`publications.md`](_includes/content/publications.md) | 논문 제목, 링크, 저자, 학회, 그림 |
 | [`blog.md`](_includes/content/blog.md) | 블로그 카드 제목, 링크, 썸네일 |
+| `blog/글-주소/content.md` | 블로그 글 본문과 수식, 이미지 |
 | [`cv` 저장소](https://github.com/chamjinJoo/cv) | CV 원본 `main.tex`과 PDF 빌드 작업 |
 
 Markdown에서는 `**굵게**`, `[링크 글자](https://example.com)`, `![이미지 설명](/images/example.png)`, `- 목록 항목`처럼 씁니다. 문단 사이에는 빈 줄을 넣습니다.
@@ -27,11 +28,13 @@ Markdown에서는 `**굵게**`, `[링크 글자](https://example.com)`, `![이�
 
 그림을 `images/`에 저장한 뒤 `publications.md`의 `>`로 시작하는 묶음을 복사합니다. 이미지 경로, 제목 링크, 저자, 학회 정보를 바꿉니다. `**NeurIPS 2026**{: .venue-neurips}`의 뒤쪽 표시는 학회 색상을 적용하므로 이 학회에만 사용합니다.
 
-## Notion 블로그 글 추가
+## 블로그 글 수정과 추가
 
-1. Notion 글을 웹에 게시하고 임베드 URL을 복사합니다.
-2. `blog/reproducing-kernel-hilbert-space/index.md`를 새 글 주소의 `blog/새-글-주소/index.md`로 복사합니다. `title`과 `notion_url`만 바꿉니다. 본문은 공개된 Notion에서 수정하면 됩니다.
-3. 카드 그림을 `images/`에 저장하고 `blog.md`의 `>` 묶음을 복사해 두 링크, 그림 경로, 제목을 바꿉니다.
+각 글의 `blog/글-주소/content.md`가 홈페이지에 표시되는 본문입니다. Notion에서 **••• → Export → Markdown & CSV**로 내려받은 Markdown 내용을 이 파일에 붙여넣습니다. `index.md`는 제목과 원본 Notion 링크, `content.md`를 불러오는 설정만 담으므로 평소 수정하지 않아도 됩니다. Notion을 다시 편집했다면 `content.md`에도 새 내용을 붙여넣고 push해야 홈페이지에 반영됩니다.
+
+이미지는 압축파일에서 꺼내 `images/`에 저장한 뒤 `content.md`에서 `![설명](/images/파일명.png)`으로 연결합니다. 수식은 `$...$`와 `$$` 줄을 사용하면 글 페이지에서 표시됩니다.
+
+새 글은 기존 글 폴더의 `index.md`와 `content.md`를 새 `blog/글-주소/` 폴더로 복사하고 제목, Notion 링크, 본문을 바꿉니다. 홈페이지의 카드는 `_includes/content/blog.md`에 추가합니다.
 
 ## CV 수정
 

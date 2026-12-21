@@ -41,7 +41,7 @@ def render_markdown_includes(page: str) -> str:
 
 
 def render_markdown_page(path: Path) -> str:
-    """Render the Notion post layout used by Markdown detail pages."""
+    """Render a blog post and its relative Markdown content for local preview."""
     source = path.read_text(encoding="utf-8")
     match = re.match(r"\A---\r?\n(?P<front>.*?)\r?\n---\r?\n?(?P<body>.*)\Z", source, re.S)
     if not match:
@@ -51,15 +51,41 @@ def render_markdown_page(path: Path) -> str:
         line.split(":", 1) for line in match["front"].splitlines() if ":" in line
     )
     metadata = {key.strip(): value.strip() for key, value in metadata.items()}
-    if metadata.get("layout") != "notion":
+    if metadata.get("layout") != "post":
         raise ValueError(f"Unsupported local layout in {path}")
 
-    page = (ROOT / "_layouts" / "notion.html").read_text(encoding="utf-8")
+    page = (ROOT / "_layouts" / "post.html").read_text(encoding="utf-8")
     for key in ("title", "notion_url"):
         page = page.replace(f"{{{{ page.{key} | escape }}}}", html.escape(metadata[key], quote=True))
+    body = (path.parent / "content.md").read_text(encoding="utf-8")
+    display_math = []
+    inline_math = []
+
+    def protect_display_math(match: re.Match[str]) -> str:
+        token = f"POSTDISPLAYMATH{len(display_math)}END"
+        display_math.append((token, match.group(1)))
+        return f"\n\n{token}\n\n"
+
+    def protect_inline_math(match: re.Match[str]) -> str:
+        token = f"POSTINLINEMATH{len(inline_math)}END"
+        inline_math.append((token, match.group(1)))
+        return token
+
+    body = re.sub(
+        r"(?ms)^\$\$[ \t]*\n(.*?)\n\$\$[ \t]*$", protect_display_math, body
+    )
+    body = re.sub(r"(?<!\$)\$(?!\$)([^\n$]+?)\$(?!\$)", protect_inline_math, body)
+    rendered = markdown.markdown(body, extensions=["extra", "attr_list", "toc"])
+    for token, expression in display_math:
+        rendered = rendered.replace(
+            f"<p>{token}</p>",
+            f'<div class="math-display">\\[{html.escape(expression)}\\]</div>',
+        )
+    for token, expression in inline_math:
+        rendered = rendered.replace(token, f'<span class="math-inline">\\({html.escape(expression)}\\)</span>')
     return page.replace(
         "{{ content }}",
-        markdown.markdown(match["body"], extensions=["extra", "attr_list"]),
+        rendered,
     )
 
 
