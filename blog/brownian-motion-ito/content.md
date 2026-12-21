@@ -619,4 +619,4 @@ $$
 
 ---
 
-Source: Prof. Soojean Han, *EE837: Special Topics in Signal and Processing <Stochastic Control>* (KAIST, 2025).
+Source: Prof. Soojean Han, *EE837: Special Topics in Signal and Processing <Stochastic Control\>* (KAIST, 2025).
