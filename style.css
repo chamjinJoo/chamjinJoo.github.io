@@ -507,7 +507,7 @@ main { min-width: 0; }
 /* Brownian 글 본문의 Wiener process 그림 크기 */
 .post-body img[src$="/blog-brownian.png"] {
   display: block;
-  width: min(100%, 680px);
+  width: min(100%, 400px);
   margin: 1rem auto;
 }
 .post-body pre { overflow-x: auto; padding: 1rem; background: #eef1f5; border-radius: 8px; }
