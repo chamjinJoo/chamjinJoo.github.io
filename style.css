@@ -418,11 +418,13 @@ main { min-width: 0; }
 /* Blog Posts: blog.md의 > 묶음 하나가 블로그 카드 하나 */
 .blog-content {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 320px));
   gap: 1.25rem;
 }
 
 .blog-content blockquote {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   width: 100%;
   max-width: 320px;
@@ -435,6 +437,12 @@ main { min-width: 0; }
 .blog-content blockquote p,
 .blog-content blockquote h3 {
   margin: 0;
+}
+
+/* 이미지가 없는 블로그 카드는 제목을 가운데 배치 */
+.blog-content blockquote h3:only-child {
+  margin: auto;
+  text-align: center;
 }
 
 /* 블로그 카드의 썸네일 크기와 비율 */
