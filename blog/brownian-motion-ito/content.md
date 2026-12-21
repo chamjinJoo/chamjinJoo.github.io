@@ -1,26 +1,9 @@
-# Brownian Motion / Wiener Process 복습 노트
+# ** Brownian Motion / Wiener Process and Itô calculus **
 
-**Lecture 7: Brownian motion, stochastic integration, Itô calculus, SDE**
+![Wiener process](/images/blog-brownian.png){width=400px height=400px}
+## 1. Notations {#section-1}
 
-## 목차
-
-1. [핵심 공식](#section-1)
-2. [Brownian motion의 정의와 분포](#section-2)
-3. [Independent increments와 covariance](#section-3)
-4. [Quadratic variation](#section-4)
-5. [SDE와 Brownian motion](#section-5)
-6. [Stochastic integration: PWZ와 Itô integral](#section-6)
-7. [Itô formula와 exact differential](#section-7)
-8. [응용: OU process, geometric Brownian motion](#section-8)
-9. [Generator와 Dynkin's formula](#section-9)
-
----
-
-## 1. 핵심 공식 {#section-1}
-
-표준 1차원 Brownian motion, $0\le s\le t$, 필요한 적분가능성 조건을 가정한다.
-
-| 개념 | 기억할 식 |
+|  |  |
 |---|---|
 | Marginal distribution | $W(t)\sim\mathcal N(0,t)$ |
 | Increment | $W(t)-W(s)\sim\mathcal N(0,t-s)$ |
@@ -35,13 +18,11 @@
 | SDE의 quadratic variation | $dx=fdt+\sigma dW\implies d[x,x]=\sigma^2dt$ |
 | Generator (time-inclusive) | $\mathcal AV=V_t+fV_x+\tfrac12\sigma^2V_{xx}$ |
 
-**전체 구조:** Brownian motion의 increment가 $\sqrt{dt}$ 규모로 변한다는 성질 때문에 quadratic variation이 사라지지 않는다. 따라서 $dW$에 대한 적분을 별도로 정의해야 하고, chain rule에도 2차 미분항이 남는다. 이것이 Itô integral과 Itô formula의 공통적인 출발점이다.
+Brownian motion의 increment가 $\sqrt{dt}$ 규모로 변한다는 성질 때문에 quadratic variation이 사라지지 않는다. 따라서 $dW$에 대한 적분을 별도로 정의해야 하고, chain rule에도 2차 미분항이 남는다. 이것이 Itô integral과 Itô formula의 공통적인 출발점이다.
 
 ---
 
 ## 2. Brownian motion의 정의와 분포 {#section-2}
-
-*강의노트: pp. 2–5.*
 
 ### 2.1 정의
 
@@ -103,8 +84,6 @@ $$
 
 ## 3. Independent increments와 covariance {#section-3}
 
-*강의노트: pp. 5–17의 성질 및 quadratic variation 관련 내용.*
-
 ### 3.1 Covariance 유도
 
 $s\le t$라 하면
@@ -132,7 +111,7 @@ $$
 \boxed{\operatorname{Cov}(W(t),W(s))=\min(s,t).}
 $$
 
-**핵심:** independent increments는 $W(t)$와 $W(s)$가 independent하다는 뜻이 아니다. 두 값은 과거의 누적 noise $W(s)$를 공유한다. 또한 위 증명에서 $\mathbb E[W(s)^2]=s$는 marginal distribution의 2차 모멘트로부터 얻을 수 있다. 강의노트 p. 5의 마지막 설명에서는 이를 quadratic variation과 연결하지만, 두 개념은 구별해야 한다. 또한 $W(t)$는 stationary increments를 갖지만, marginal variance가 $t$에 따라 달라지므로 stationary process는 아니다.
+**핵심:** independent increments는 $W(t)$와 $W(s)$가 independent하다는 뜻이 아니다. 두 값은 과거의 누적 noise $W(s)$를 공유한다. 또한 위 증명에서 $\mathbb E[W(s)^2]=s$는 marginal distribution의 2차 모멘트로부터 얻을 수 있다.
 
 ### 3.2 Increment의 분포상 동치와 pathwise equality
 
@@ -149,8 +128,6 @@ $$
 ---
 
 ## 4. Quadratic variation {#section-4}
-
-*강의노트: pp. 4, 12–17. 수렴 방식에 대한 증명은 보완.*
 
 ### 4.1 정의와 증명
 
@@ -184,7 +161,7 @@ $$
 
 이는 convergence in probability도 함의한다. **기댓값이 $T$라는 사실만으로는 random variable $S_n$이 $T$로 수렴한다는 것을 증명할 수 없다.**
 
-**보완: almost sure convergence.** 균등분할의 전체 수열에 대해서도 증명할 수 있다. $Y_k=Z_k^2-1$이면 $\mathbb E[Y_k]=0$, $\mathbb E[Y_k^2]=2$, $\mathbb E[Y_k^4]=60$이다. 독립성으로
+**Note: almost sure convergence.** 균등분할의 전체 수열에 대해서도 증명할 수 있다. $Y_k=Z_k^2-1$이면 $\mathbb E[Y_k]=0$, $\mathbb E[Y_k^2]=2$, $\mathbb E[Y_k^4]=60$이다. 독립성으로
 
 $$
 \mathbb E[(S_n-T)^4]
@@ -223,9 +200,7 @@ $$
 
 ## 5. SDE와 Brownian motion {#section-5}
 
-*강의노트: p. 1, Eq. (1), pp. 18–31.*
-
-강의노트의 controlled SDE는
+controlled SDE:
 
 $$
 dx(t)=f(t,x(t),u(t))dt+\sigma(t,x(t),u(t))dW(t),
@@ -259,8 +234,6 @@ $$
 
 ## 6. Stochastic integration: PWZ와 Itô integral {#section-6}
 
-*강의노트: pp. 31–34, Eq. (4)–(7).*
-
 ### 6.1 Stochastic integration의 도입 배경
 
 Stochastic integration은 불규칙한 Brownian path에 대한 적분을 random variable로 엄밀하게 정의하기 위해 도입된다. 핵심은 **어떤 sum의 극한을 적분으로 정의할 것인지**를 결정하는 데 있다.
@@ -273,8 +246,6 @@ $$
 
 ### 6.2 Paley–Wiener–Zygmund (PWZ) integral
 
-강의노트에서는 deterministic integrand $g\in L^2([0,T])$를 다루기 위해 PWZ integral을 도입한다. (표준 철자는 Paley–Wiener–Zygmund.)
-
 $g$를 smooth deterministic functions $g_m$으로 $L^2$ 근사한다. 각 $g_m$에 대해 integration by parts를 이용해
 
 $$
@@ -282,13 +253,13 @@ I_m=g_m(T)W(T)-g_m(0)W(0)
 -\int_0^T W(s)g'_m(s)ds
 $$
 
-로 정의하고, $L^2(\Omega)$에서 극한을 취한다. 강의노트 p. 33에서는 $g_m(0)=g_m(T)=0$인 $C^1$ 근사함수를 선택하므로 경계항이 사라져 $I_m=-\int_0^T W(s)g_m'(s)ds$가 된다.
+로 정의하고, $L^2(\Omega)$에서 극한을 취한다.
 
 $$
 \int_0^T g(s)dW(s):=\lim_{m\to\infty}^{L^2(\Omega)} I_m.
 $$
 
-핵심은 deterministic square-integrable function에 대한 Brownian integral을 정의하는 것이다. 동일한 deterministic integrand에 대해서 이 강의에서 사용하는 PWZ와 Itô integral은 일치한다.
+핵심은 deterministic square-integrable function에 대한 Brownian integral을 정의하는 것이다.
 
 ### 6.3 Itô integral
 
@@ -316,7 +287,7 @@ $$
 \mathbb E\left[\int_0^T |g(s)|^2ds\right]<\infty.
 $$
 
-**강의노트의 세 가지 핵심 성질**
+**세 가지 핵심 성질**
 
 $$
 \mathbb E\left[\int_0^T g(s)dW(s)\right]=0 \qquad\text{(Eq. 4)}
@@ -353,8 +324,6 @@ $$
 \sim\mathcal N\left(0,\int_0^T g(s)^2ds\right).
 }
 $$
-
-강의노트 p. 34, Eq. (4)와 (6)은 mean과 second moment를 제공한다. 위 Gaussianity는 이에 더해 deterministic coefficients와 Gaussian increments로 유도한 성질이다.
 
 Stochastic $g$에 대해서는 일반적으로 Gaussian이 아니다. 대표적인 반례는
 
@@ -397,8 +366,6 @@ $$
 ---
 
 ## 7. Itô formula와 exact differential {#section-7}
-
-*강의노트: p. 35, Eq. (8)–(10).*
 
 ### 7.1 Itô formula
 
@@ -486,7 +453,7 @@ $$
 
 ### 7.4 Itô integral의 정의와 telescoping을 통한 직접 유도
 
-각 구간마다 성립하는 대수적 항등식은
+각 구간마다 성립하는 항등식은
 
 $$
 W(t_{k+1})^2-W(t_k)^2
@@ -512,8 +479,6 @@ $$
 
 ## 8. 응용: OU process, geometric Brownian motion {#section-8}
 
-*강의노트: pp. 38–40, Eq. (17)–(22).*
-
 ### 8.1 Ornstein–Uhlenbeck (OU) process
 
 Mean-reverting OU process는 ($a>0$, $\sigma>0$)
@@ -533,7 +498,7 @@ d(e^{at}y(t))
 \end{aligned}
 $$
 
-적분하고 rearrange하면 강의노트 Eq. (19):
+적분하고 rearrange하면:
 
 $$
 \boxed{
@@ -611,8 +576,6 @@ $$
 \ln x(t)-\ln x_0=(a-\tfrac12\sigma^2)t+\sigma W(t).
 $$
 
-강의노트 p. 40의 적분 중간식에는 $\ln x(t)-x_0$로 적혀 있지만, 정확한 초기값 항은 $\ln x_0$이다.
-
 따라서 Eq. (22):
 
 $$
@@ -634,9 +597,7 @@ GBM은 Gaussian이 아니라 log-normal이다. Brownian motion이 Gaussian이어
 
 ## 9. Generator와 Dynkin's formula {#section-9}
 
-*강의노트: pp. 36–38, Eq. (11)–(16).*
-
-Itô formula의 drift part를 operator로 묶으면 (강의노트에서는 시간 미분항을 포함하여 $\mathcal A$로 표기)
+Itô formula의 drift part를 operator로 묶으면 (시간 미분항을 포함하여 $\mathcal A$로 표기)
 
 $$
 \mathcal AV(t,x)
