@@ -160,7 +160,7 @@ $$
 
 따라서 확률수렴도 성립한다. **$\mathbb E[S_n]=T$만으로는 $S_n\to T$를 증명할 수 없다.**
 
-**거의 확실한 수렴:** 균등분할의 전체 수열에서도 성립한다. $Y_k=Z_k^2-1$이면 $\mathbb E[Y_k]=0$, $\mathbb E[Y_k^2]=2$, $\mathbb E[Y_k^4]=60$이다. 독립성으로
+**Almost-sure convergence:** 균등분할의 전체 수열에서도 성립한다. $Y_k=Z_k^2-1$이면 $\mathbb E[Y_k]=0$, $\mathbb E[Y_k^2]=2$, $\mathbb E[Y_k^4]=60$이다. 독립성으로
 
 $$
 \mathbb E[(S_n-T)^4]
