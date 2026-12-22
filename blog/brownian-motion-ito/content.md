@@ -2,30 +2,9 @@
 
 ![Wiener process](/images/blog-brownian.png)
 
-## 1. Keys {#section-1}
+## 1. Definition and Distribution of Brownian Motion {#section-1}
 
-|  |  |
-|---|---|
-| Marginal distribution | $W(t)\sim\mathcal N(0,t)$ |
-| Increment | $W(t)-W(s)\sim\mathcal N(0,t-s)$ |
-| Covariance | $\operatorname{Cov}(W(s),W(t))=\min(s,t)$ |
-| Quadratic variation | $[W,W](t)=t$, $d[W,W](t)=dt$ |
-| Itô integral | $\int_0^T g(s)dW(s)=\lim\sum_k g(t_k)\Delta W_k$ (simple process 또는 left-endpoint approximation) |
-| Itô isometry | $\mathbb E[(\int_0^T g(s)dW(s))^2]=\int_0^T\mathbb E[g(s)^2]ds$ |
-| Deterministic integrand | $\int_0^T g(s)dW(s)\sim\mathcal N(0,\int_0^T g(s)^2ds)$ |
-| Constant integrand | $\int_0^T\sigma dW(s)=\sigma W(T)$ |
-| Representative stochastic integrand | $\int_0^T W(s)dW(s)=\tfrac12(W(T)^2-T)$ |
-| Itô formula | $dV=V_tdt+V_xdx+\tfrac12 V_{xx}d[x,x]$ |
-| Quadratic variation of SDE | $dx=fdt+\sigma dW\implies d[x,x]=\sigma^2dt$ |
-| Generator (time-inclusive) | $\mathcal AV=V_t+fV_x+\tfrac12\sigma^2V_{xx}$ |
-
-Because the increment $dW$ of a Wiener process scales as $\sqrt{dt}$, the process has non-zero quadratic variation. Consequently, classical calculus fails, necessitating a stochastic integral with respect to $dW$ and a generalized chain rule incorporating second-order terms (Itô's lemma).
-
----
-
-## 2. Definition and Distribution of Brownian Motion {#section-2}
-
-### 2.1 Definition
+### 1.1 Definition
 
 Wiener process(또는 Brownian motion) $W(t,\omega)$에서 $t$를 고정하면 random variable, $\omega$를 고정하면 sample path가 된다. 이 process는 다음 네 가지 성질을 만족한다.
 
@@ -46,7 +25,7 @@ $$
 =W(s).
 $$
 
-### 2.2 Symmetric Random Walk에서의 분포 유도
+### 1.2 Symmetric Random Walk에서의 분포 유도
 
 시간 간격을 $\Delta t=t/n$으로 두고, i.i.d. random variable $\xi_k$를
 
@@ -81,9 +60,9 @@ $$
 
 ---
 
-## 3. Independent Increments and Covariance {#section-3}
+## 2. Independent Increments and Covariance {#section-2}
 
-### 3.1 Covariance 유도
+### 2.1 Covariance 유도
 
 $s\le t$라 하면
 
@@ -110,7 +89,7 @@ $$
 \boxed{\operatorname{Cov}(W(t),W(s))=\min(s,t).}
 $$
 
-### 3.2 Equality in Distribution vs. Pathwise Equality
+### 2.2 Equality in Distribution vs. Pathwise Equality
 
 Stationary increments로부터 다음 distributional equality가 성립한다.
 
@@ -122,9 +101,9 @@ $$
 
 ---
 
-## 4. Quadratic Variation {#section-4}
+## 3. Quadratic Variation {#section-3}
 
-### 4.1 Definition and Proof
+### 3.1 Definition and Proof
 
 $[0,T]$의 uniform partition $t_k=kT/n$, $\Delta t=T/n$에 대해
 
@@ -179,7 +158,7 @@ $$
 \boxed{[W,W](T)=T\quad\text{a.s.}}
 $$
 
-### 4.2 Meaning of $d[W,W](t)=dt$
+### 3.2 Meaning of $d[W,W](t)=dt$
 
 $[W,W](T)$는 시각 $T$까지의 sum of squared increments의 극한이다. $d[W,W](t)=dt$는 그 누적량의 infinitesimal change를 나타낸다.
 
@@ -193,7 +172,7 @@ Differentiable path에서는 $\Delta x=O(\Delta t)$이므로 $\sum(\Delta x)^2=O
 
 ---
 
-## 5. SDE and Brownian Motion {#section-5}
+## 4. SDE and Brownian Motion {#section-4}
 
 Controlled SDE는 다음과 같이 쓸 수 있다.
 
@@ -227,9 +206,9 @@ Drift는 $O(\Delta t)$, stochastic increment는 $O(\sqrt{\Delta t})$이다. 바�
 
 ---
 
-## 6. Stochastic Integration: PWZ and Itô Integral {#section-6}
+## 5. Stochastic Integration: PWZ and Itô Integral {#section-5}
 
-### 6.1 Motivation
+### 5.1 Motivation
 
 Brownian path의 irregularity 때문에 적분은 적절한 sum의 극한으로 정의한다. 이때 **integrand를 evaluate하는 시점**이 결과를 결정한다.
 
@@ -239,7 +218,7 @@ $$
 
 고정된 $T$에서 $I(T)$는 random variable이고, $T$의 함수로 보면 stochastic process다. Brownian path는 finite variation이 아니므로 일반적인 Riemann–Stieltjes integral을 임의의 integrand에 적용할 수 없다. 따라서 구간의 left-endpoint, right-endpoint, midpoint 중 어디에서 evaluate할지 명시해야 한다.
 
-### 6.2 Paley–Wiener–Zygmund (PWZ) Integral
+### 5.2 Paley–Wiener–Zygmund (PWZ) Integral
 
 $g$를 smooth deterministic functions $g_m$으로 $L^2$ 근사한다. 각 $g_m$에 대해 integration by parts를 이용해
 
@@ -256,7 +235,7 @@ $$
 
 이렇게 하면 deterministic square-integrable function에 대한 Brownian integral을 정의할 수 있다.
 
-### 6.3 Itô Integral
+### 5.3 Itô Integral
 
 Itô integral은 stochastic integrand까지 허용한다. 먼저 simple adapted process를
 
@@ -302,7 +281,7 @@ $$
 
 $g_k$는 현재 정보로 정해지고 $\Delta W_k$는 그 정보와 독립이다. 따라서 $\mathbb E[g_k\Delta W_k]=0$이며, 서로 다른 구간의 cross term도 conditional expectation을 취하면 0이 된다.
 
-### 6.4 Distribution of Itô Integral: Gaussianity and Integrand
+### 5.4 Distribution of Itô Integral: Gaussianity and Integrand
 
 Deterministic square-integrable integrand의 Itô integral은 Gaussian이다. Simple function $g$에서는 독립적인 Gaussian increment들의 linear combination이기 때문이다.
 
@@ -328,7 +307,7 @@ $$
 
 $T>0$일 때 이 변수는 $-T/2$보다 작을 수 없으므로 non-degenerate Gaussian 분포가 될 수 없다. Mean과 variance가 존재한다고 해서 반드시 Gaussian인 것은 아니다.
 
-### 6.5 Constant vs. Nonconstant Integrand
+### 5.5 Constant vs. Nonconstant Integrand
 
 $\sigma$가 deterministic constant이면 partition 크기와 관계없이
 
@@ -360,9 +339,9 @@ $$
 
 ---
 
-## 7. Itô Formula and Exact Differential {#section-7}
+## 6. Itô Formula and Exact Differential {#section-6}
 
-### 7.1 Itô Formula
+### 6.1 Itô Formula
 
 Itô formula는 $V(t,x(t))$에 대한 stochastic chain rule이다. $V(t,x)\in C^{(1,2)}$.
 
@@ -408,12 +387,12 @@ $$
 =\frac12\operatorname{tr}(\sigma\sigma^\top\nabla_x^2 V)dt.
 $$
 
-### 7.2 Itô Integral vs. Itô Formula
+### 6.2 Itô Integral vs. Itô Formula
 
 - Itô integral은 $\int g(s)dW(s)$를 정의한다.
 - Itô formula는 앞서 정의한 integral과 quadratic variation을 사용해 $V(t,x(t))$의 변화를 drift와 Itô integral의 합으로 나타낸다.
 
-### 7.3 Integrating an Exact Differential: $d(W(t)^2)$
+### 6.3 Integrating an Exact Differential: $d(W(t)^2)$
 
 $V(w)=w^2$, $V'(w)=2w$, $V''(w)=2$를 적용하면
 
@@ -445,7 +424,7 @@ $$
 
 가 되어 항들이 정확히 cancel out된다. 이때 $W^2$가 differentiable할 필요는 없다. Itô formula는 **$d(W^2)$를 $dW$와 $dt$로 전개할 때** 사용된다.
 
-### 7.4 Direct Derivation via Definition and Telescoping
+### 6.4 Direct Derivation via Definition and Telescoping
 
 각 구간마다 성립하는 identity는 다음과 같다.
 
@@ -471,9 +450,9 @@ $$
 
 ---
 
-## 8. Applications: OU Process and Geometric Brownian Motion {#section-8}
+## 7. Applications: OU Process and Geometric Brownian Motion {#section-7}
 
-### 8.1 Ornstein–Uhlenbeck (OU) Process
+### 7.1 Ornstein–Uhlenbeck (OU) Process
 
 Mean-reverting OU process는 ($a>0$, $\sigma>0$)
 
@@ -540,7 +519,7 @@ $$
 
 $a$가 클수록 과거 값의 영향이 빨리 줄어든다. 다만 이러한 time correlation만으로 특정 RL task의 exploration 성능을 단정할 수는 없다.
 
-### 8.2 Geometric Brownian Motion (GBM)
+### 7.2 Geometric Brownian Motion (GBM)
 
 $$
 dx(t)=ax(t)dt+\sigma x(t)dW(t),\quad x_0>0.
@@ -564,7 +543,7 @@ d\ln x(t)
 \end{aligned}
 $$
 
-우변의 stochastic integrand가 constant이므로 Section 6.5의 telescoping을 적용할 수 있다.
+우변의 stochastic integrand가 constant이므로 Section 5.5의 telescoping을 적용할 수 있다.
 
 $$
 \ln x(t)-\ln x_0=(a-\tfrac12\sigma^2)t+\sigma W(t).
@@ -589,7 +568,7 @@ GBM의 분포는 Gaussian이 아니라 log-normal이다. 구동하는 Brownian m
 
 ---
 
-## 9. Generator and Dynkin's Formula {#section-9}
+## 8. Generator and Dynkin's Formula {#section-8}
 
 Itô formula의 drift term을 operator로 묶으면(time derivative 포함 $\mathcal A$로 표기)
 
